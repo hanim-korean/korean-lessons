@@ -5,122 +5,160 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>내가 좋아하는 것 | Allbarun Korean</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
+/* Allbarun Korean — approved shared learning-material surface.
+   Layout/typography/tokens rechecked against korean_pronunciation_contrasts.html,
+   which documents its base as extracted from approved Tiger and Gotgam material.
+   The student activity is format-specific; the shell and controls are shared. */
 :root{
-  --background:#fdfefd;--paper:#fff;--ink:#263c30;--muted:#64746b;
-  --accent:#526c3d;--accent-deep:#364d2d;--line:#dce4d8;
-  --warm:#f8f6f0;--warm-line:#e8e3d8;--brick:#c96f55;
-  --soft:#eff3eb;--good:#eaf4e5;--shadow:0 15px 50px rgb(34 50 38 / .055);
+ --learning-title-size:30px;
+ --learning-section-size:22px;
+ --learning-body-size:16px;
+ --learning-ink:#263c30;
+ --learning-muted:#52634f;
+ --learning-accent:#526c3d;
+ --learning-line:#dfe6db;
+ --learning-control-line:#c5d0bd;
+ --learning-paper:#fdfefd;
+ --learning-sheet:#fff;
+ --learning-tint:#edf3e3;
+ --learning-warm:#f3f7ed;
+ --learning-selected:#e4edcf;
+ --learning-radius:14px;
+ --learning-radius-control:8px;
+ --learning-shadow:0 3px 8px rgb(38 60 48 / 7%);
+ --learning-font:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+ --ink:var(--learning-ink);--muted:var(--learning-muted);--accent:var(--learning-accent);
+ --line:var(--learning-line);--paper:var(--learning-sheet);--warm:var(--learning-warm);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--background);color:var(--ink);
-  font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",-apple-system,BlinkMacSystemFont,sans-serif;
-  font-size:16px;line-height:1.62;word-break:keep-all}
+body.learning-material{
+ margin:0;padding:0;background:var(--learning-paper);color:var(--learning-ink);
+ font-family:var(--learning-font);font-size:var(--learning-body-size);line-height:1.65;
+ word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%;
+}
 button{font:inherit;cursor:pointer}
-button:focus-visible,summary:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
-button:disabled{opacity:.45;cursor:not-allowed}
-.wrap{width:min(1030px,calc(100% - 44px));margin:auto}
-.brandbar{background:#fff;border-bottom:1px solid var(--line)}
-.brand-inner{height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{display:flex;align-items:center;gap:11px;min-width:0}
-.brand-mark{width:37px;height:37px;display:grid;place-items:center;border:1px solid var(--ink);border-radius:50%;font-family:Georgia,serif;font-size:19px;font-weight:bold;letter-spacing:-.04em}
-.brand-name{font-family:Georgia,"Times New Roman",serif;font-size:19px;font-weight:700;line-height:1.1;letter-spacing:-.025em}
-.brand-kr{display:block;margin-top:5px;font-size:10px;letter-spacing:.09em;color:var(--muted);font-family:inherit}
-.lang-button{padding:8px 15px;border-radius:8px;border:1px solid var(--line);background:white;color:var(--ink);font-size:13px;font-weight:750;white-space:nowrap}
-.lang-button:hover{background:var(--soft);border-color:#bdccbb}
-main{padding:46px 0 76px}
-.hero{padding:0 2px 27px;border-bottom:1px solid var(--line)}
-.eyebrow{font-size:12px;letter-spacing:.135em;color:var(--accent);font-weight:850}
-h1{font-size:clamp(29px,4.5vw,39px);line-height:1.25;letter-spacing:-.055em;margin:8px 0 10px;font-weight:780}
-.hero p{margin:0;max-width:720px;color:#455a4c}
-h2{font-size:22px;line-height:1.34;letter-spacing:-.045em;margin:4px 0 8px}
-h3{font-size:17px;margin:0 0 14px;letter-spacing:-.02em}
-p{margin:7px 0 12px}
-.es{color:var(--muted);font-size:.91em;display:block;margin-top:2px;font-weight:450;line-height:1.5}
-body.hide-es .es{display:none!important}
-.stage-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:26px 0 13px}
-.tab{background:#fff;border:1px solid var(--line);border-radius:10px;min-width:0;padding:11px 8px;color:var(--muted);font-weight:730;font-size:13px;text-align:center;transition:.15s}
-.tab .num{font-size:11px;display:block;margin-bottom:2px;letter-spacing:.08em}
-.tab[aria-current="step"]{background:var(--accent);border-color:var(--accent);color:white}
-.tab:hover:not([aria-current="step"]){border-color:#a1b297;background:var(--soft)}
-.progress{height:3px;background:#e7ebe3;margin:0 0 22px;border-radius:3px;overflow:hidden}
-.progress i{display:block;height:100%;background:var(--accent);transition:width .2s ease}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:30px;min-height:460px}
-.panel-intro{display:flex;flex-direction:column;gap:1px;margin-bottom:22px}
-.panel-intro .eyebrow{font-size:11px}
-.panel-intro p{margin:4px 0 0}
-.food-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.food-card{position:relative;display:flex;flex-direction:column;background:white;border:1px solid var(--line);border-radius:12px;padding:8px 8px 12px;text-align:left;transition:border-color .15s,transform .15s,box-shadow .15s;min-width:0;overflow:hidden}
-.food-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 9px 22px rgb(38 60 48 / .09)}
-.food-card[aria-pressed="true"]{border:2px solid var(--accent);padding:7px 7px 11px;background:#fcfdfb}
-.food-image{display:block;width:100%;aspect-ratio:1.36;object-fit:cover;border-radius:8px;background:var(--warm)}
-.food-card strong{font-size:16px;line-height:1.3;padding:8px 4px 0;display:block}
-.food-card .es{padding:0 4px;min-height:18px;font-size:12px}
-.tick{position:absolute;top:17px;right:17px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:white;background:var(--accent);box-shadow:0 2px 8px #0002;font-size:14px}
-.chosen{background:var(--soft);border:1px solid #d5e1d1;border-radius:12px;margin-top:19px;padding:18px 20px}
-.chosen .lead{font-size:11px;letter-spacing:.09em;font-weight:850;color:var(--accent);text-transform:uppercase}
-.sentence{font-size:clamp(19px,2.8vw,23px);line-height:1.45;font-weight:760;letter-spacing:-.035em;margin:8px 0 3px}
-.particle{color:var(--brick)}
-.helper{color:var(--muted);font-size:13px}
-.choice-heading{margin:23px 0 11px}
-.choices{display:flex;flex-wrap:wrap;gap:9px}
-.chip{background:white;border:1px solid #cdd9cb;border-radius:100px;padding:8px 15px;color:var(--ink);font-size:14px}
-.chip:hover{border-color:var(--accent)}
-.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);color:var(--accent-deep);font-weight:780}
-.people-grid,.interest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.person-card{border:1px solid var(--line);border-radius:11px;background:white;padding:16px 12px;min-height:102px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.person-card:hover{border-color:var(--accent);background:var(--soft)}
-.person-card[aria-pressed="true"]{border:2px solid var(--accent);background:var(--soft);padding:15px 11px}
-.person-symbol{font-size:28px;line-height:1.3;margin-bottom:4px}
-.person-card strong{font-size:15px}
-.person-card .es{font-size:12px}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--learning-accent);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+/* Content materials share a simple student header, not the brand-identity board's mock-up. */
+.student-brand-header{background:#fff;border-bottom:1px solid var(--learning-line)}
+.student-brand-inner{max-width:1120px;min-height:60px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.student-brand{font-size:17px;font-weight:700;letter-spacing:-.025em;color:var(--learning-ink)}
+.lang-button,.btn{min-height:44px;border:1px solid var(--learning-control-line);border-radius:var(--learning-radius-control);background:#fff;color:var(--learning-ink);padding:9px 14px;font-size:15px;font-weight:500}
+.lang-button:hover,.btn:hover:not(:disabled){background:var(--learning-tint);border-color:var(--learning-accent)}
+.lang-button[aria-pressed="true"]{border-color:var(--learning-accent);background:var(--learning-selected)}
+.learning-body{padding:28px 0 64px}
+.learning-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px 28px;margin-bottom:26px;padding:0 0 24px;border-bottom:1px solid var(--learning-line)}
+.learning-heading h1{margin:0;font-family:var(--learning-font);font-size:var(--learning-title-size);font-weight:600;line-height:1.35;letter-spacing:-.025em}
+.learning-subtitle{color:var(--learning-muted);font-size:15px;line-height:1.6;margin:5px 0 0;max-width:70ch}
+.learning-subtitle .es{margin-top:0}
+.es{display:block;color:var(--learning-muted);font-size:14px;line-height:1.55;margin-top:4px}
+.hide-es .es{display:none}
+/* Shared progress/step geometry (learning-steps) */
+.stage-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.tab{display:flex;align-items:center;gap:12px;justify-content:flex-start;text-align:left;min-height:52px;min-width:0;padding:12px 14px;border:1px solid var(--learning-line);border-radius:var(--learning-radius-control);background:#fff;color:var(--learning-muted);font-size:15px}
+.tab .num{font-size:12px;font-weight:650;font-variant-numeric:tabular-nums;opacity:.85}
+.tab:hover{background:var(--learning-tint)}
+.tab[aria-current="step"]{background:var(--learning-ink);border-color:var(--learning-ink);color:#fff;font-weight:600}
+.progress{height:3px;overflow:hidden;margin:0 0 26px;background:#e6ebe3;border-radius:999px}
+.progress i{display:block;height:100%;background:var(--learning-accent);transition:width .18s}
+/* One teaching panel, flexible interior activities */
+.panel{min-height:440px;padding:26px 28px 30px;background:#fff;border:1px solid var(--learning-line);border-radius:var(--learning-radius);box-shadow:var(--learning-shadow)}
+.panel-intro{margin:0 0 20px;padding-bottom:18px;border-bottom:1px solid var(--learning-line)}
+.panel-intro .eyebrow{font-size:12px;font-variant-numeric:tabular-nums;font-weight:650;color:var(--learning-accent);margin-bottom:3px}
+.panel h2{font-size:var(--learning-section-size);font-weight:650;line-height:1.4;letter-spacing:-.025em;margin:0}
+.panel h3{font-size:18px;font-weight:650;margin:22px 0 12px;line-height:1.4}
+.panel p{margin:0 0 16px;font-size:16px;line-height:1.65}
+/* Images remain visible but do not dominate the UI. */
+.food-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 12px}
+.food-card{position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:7px 7px 14px;border:1px solid var(--learning-line);border-radius:12px;background:#fff;text-align:center;transition:background .12s,border-color .12s}
+.food-card:hover{border-color:var(--learning-accent);background:#fbfcf9}
+.food-card[aria-pressed="true"]{background:var(--learning-tint);border-color:var(--learning-accent);box-shadow:inset 0 0 0 1px var(--learning-accent)}
+.food-image{display:block;width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;border-radius:8px}
+.food-card strong{display:block;font-size:16px;margin-top:10px;font-weight:700;line-height:1.45}
+.food-card .es{padding:0 4px;font-size:12px;margin-top:4px;line-height:1.55}
+.tick{position:absolute;top:12px;right:12px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--learning-accent);color:white;font-size:16px;border:2px solid white}
+/* Student-chosen answer uses a quiet inset, no oversized decorative banner. */
+.chosen{margin:20px 0 0;padding:18px 20px;background:var(--learning-warm);border:1px solid var(--learning-line);border-radius:12px}
+.lead{font-size:13px;font-weight:650;color:var(--learning-muted);margin-bottom:5px}
+.sentence{font-size:clamp(19px,2.8vw,25px);font-weight:650;line-height:1.5;letter-spacing:-.015em;overflow-wrap:anywhere}
+.particle{color:var(--learning-accent)}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{min-height:44px;padding:8px 14px;border:1px solid var(--learning-control-line);border-radius:var(--learning-radius-control);background:#fff;color:var(--learning-ink);font-size:15px}
+.chip:hover{border-color:var(--learning-accent);background:var(--learning-tint)}
+.chip[aria-pressed="true"]{border-color:var(--learning-accent);background:var(--learning-selected);font-weight:650}
+.divider{height:1px;border:none;background:var(--learning-line);margin:28px 0}
+.people-grid,.interest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:15px 0}
 .interest-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.interest-grid .person-card{min-height:133px}
-.interest-grid .person-symbol{font-size:33px}
-.divider{margin:22px 0;border:0;border-top:1px solid var(--warm-line)}
-.prompt-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:17px}
-.prompt{border:1px solid var(--warm-line);background:var(--warm);border-radius:11px;padding:17px}
-.prompt strong{font-size:17px;display:block}
-.prompt .es{font-size:13px}
-.examples{margin-top:18px;border:1px solid var(--warm-line);border-radius:10px;overflow:hidden;background:#fff}
-.examples summary{cursor:pointer;font-size:13px;font-weight:780;color:var(--accent-deep);padding:13px 15px;background:#f9f8f3;list-style-position:inside}
-.examples>div{padding:13px 17px;font-size:15px}
-.examples p{margin:5px 0}
-.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px}
-.action-right{display:flex;gap:8px;align-items:center}
-.btn{border-radius:8px;padding:11px 18px;font-size:14px;font-weight:750;min-height:44px}
-.btn-main{border:1px solid var(--accent);background:var(--accent);color:#fff}
-.btn-main:hover:not(:disabled){background:var(--accent-deep)}
-.btn-sub{border:1px solid var(--line);background:#fff;color:var(--ink)}
-.btn-sub:hover:not(:disabled){background:var(--soft)}
-.btn-reset{font-size:13px;color:var(--muted);border:0;background:transparent;text-decoration:underline;text-underline-offset:3px}
-.complete{background:var(--good);border:1px solid #cddfc8;border-radius:11px;padding:18px;margin-top:18px}
-.complete strong{font-size:18px}
-.footer{padding:22px 0;text-align:center;font-size:12px;color:var(--muted)}
-@media(max-width:740px){.wrap{width:min(100% - 30px,1030px)}.panel{padding:20px}.food-grid{gap:9px}.food-card{padding:6px 6px 9px}.food-card[aria-pressed="true"]{padding:5px 5px 8px}.food-card strong{font-size:14px}.food-card .es{font-size:11px}.tick{top:12px;right:12px}.stage-tabs{gap:6px}.tab{font-size:12px;padding:10px 5px}.interest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:500px){.brand-inner{height:62px}.brand-name{font-size:17px}.brand-kr{font-size:9px}.brand-mark{width:34px;height:34px}.lang-button{padding:7px 10px;font-size:12px}main{padding:30px 0 50px}.hero{padding-bottom:22px}.stage-tabs{grid-template-columns:repeat(4,1fr);margin-top:20px}.tab{font-size:11px;letter-spacing:-.04em}.panel{padding:15px;border-radius:12px}.food-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.people-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.person-card{padding:10px 5px;min-height:95px}.person-card[aria-pressed="true"]{padding:9px 4px}.person-card strong{font-size:13px}.person-card .es{font-size:11px}.prompt-list{grid-template-columns:1fr}.actions{flex-wrap:wrap}.action-right{margin-left:auto}.btn{padding:9px 12px;font-size:13px}}
+.person-card{min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:13px 9px;border:1px solid var(--learning-line);border-radius:12px;background:#fff;color:var(--learning-ink);text-align:center}
+.person-card:hover{background:var(--learning-tint);border-color:var(--learning-accent)}
+.person-card[aria-pressed="true"]{background:var(--learning-selected);border-color:var(--learning-accent);box-shadow:inset 0 0 0 1px var(--learning-accent)}
+.person-symbol{font-size:25px;line-height:1.3;margin-bottom:3px}
+.person-card strong{font-size:16px;line-height:1.5}
+.person-card .es{font-size:12px;margin-top:2px}
+.prompt-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
+.prompt{padding:17px 18px;border:1px solid var(--learning-line);border-radius:12px;background:#fff;min-width:0}
+.prompt strong{font-size:17px;font-weight:650;line-height:1.5}
+.examples{margin:20px 0 0;padding:0;background:transparent;border:0}
+.examples summary{display:inline-flex;align-items:center;min-height:44px;padding:8px 0;color:var(--learning-accent);font-size:15px;font-weight:600;cursor:pointer}
+.examples[open] > div{padding:14px 18px;border:1px solid var(--learning-line);border-radius:10px;background:var(--learning-warm)}
+.examples p{margin:5px 0;font-size:16px}
+.complete{margin-top:20px;padding:16px 20px;border-radius:12px;background:var(--learning-tint);border:1px solid var(--learning-line)}
+.complete strong{font-weight:700}
+.complete p{margin:8px 0 0}
+/* Shared terminal actions */
+.actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:26px;padding-top:18px;border-top:1px solid var(--learning-line)}
+.action-right{display:flex;gap:8px;margin-left:auto}
+.btn-main{background:var(--learning-ink);color:white;border-color:var(--learning-ink);min-width:136px}
+.btn-main:hover:not(:disabled){background:#354a30;color:white}
+.btn-sub{min-width:90px}
+.btn-reset{min-height:44px;border:0;background:transparent;color:var(--learning-muted);padding:9px 3px;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.footer{margin:40px auto 0;padding:20px 0;text-align:center;border-top:1px solid var(--learning-line);color:var(--learning-muted);font-size:13px}
+@media (max-width:760px){
+ .wrap{width:min(100% - 32px,1120px)}
+ .student-brand-inner{padding:0 16px}
+ .learning-body{padding:24px 0 40px}
+ .learning-header{margin-bottom:20px;padding-bottom:20px}
+ .stage-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .panel{padding:18px;min-height:380px}
+ .food-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .people-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .interest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .prompt-list{grid-template-columns:1fr}
+}
+@media(max-width:500px){
+ :root{--learning-title-size:26px;--learning-section-size:20px}
+ .student-brand{font-size:16px}
+ .lang-button{padding:9px 10px;font-size:13px}
+ .tab{font-size:13px;padding:9px 10px;gap:7px}
+ .food-card{padding:5px 5px 10px}
+ .food-card strong{font-size:15px;margin-top:7px}
+ .food-card .es{font-size:11px;line-height:1.45}
+ .food-image{aspect-ratio:1.18}
+ .person-card{padding:9px 4px;min-height:95px}
+ .person-card strong{font-size:14px}
+ .person-card .es{font-size:11px}
+ .sentence{font-size:20px}
+ .actions{gap:7px}
+ .action-right{gap:7px}
+ .btn{padding:8px 10px;font-size:14px;min-width:0}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media print{.brandbar,.stage-tabs,.progress,.actions,.footer{display:none}.panel{border:0;box-shadow:none;padding:0}}
+@media print{.student-brand-header,.stage-tabs,.progress,.actions,.footer{display:none!important}.panel{box-shadow:none;border:0;padding:0}}
 </style>
 </head>
-<body>
-<header class="brandbar">
- <div class="wrap brand-inner">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">a·</span><span class="brand-name">Allbarun Korean<span class="brand-kr">올바른 한국어</span></span></div>
-  <button class="lang-button" id="toggleLang" type="button" aria-pressed="false">Español 숨기기</button>
- </div>
-</header>
-<main class="wrap">
- <section class="hero" aria-labelledby="pageTitle">
-  <div class="eyebrow">SPEAKING PRACTICE · 말하기 연습</div>
-  <h1 id="pageTitle">내가 좋아하는 것</h1>
-  <p>음식을 고르고, 내가 좋아하는 것을 한국어로 이야기해요.<span class="es" lang="es">Elige comida y habla de tus gustos en coreano.</span></p>
- </section>
- <nav class="stage-tabs" id="steps" aria-label="활동 단계"></nav>
+<body class="learning-material learning-speaking">
+<header class="student-brand-header"><div class="student-brand-inner"><span class="student-brand">Allbarun Korean</span><button type="button" class="lang-button" id="toggleLang" aria-pressed="false">Español 숨기기</button></div></header>
+<main class="wrap learning-body">
+ <header class="learning-header"><div class="learning-heading"><h1 id="pageTitle">내가 좋아하는 것</h1><p class="learning-subtitle">음식을 고르고, 내가 좋아하는 것을 한국어로 이야기해요.<span class="es" lang="es">Elige comida y habla de tus gustos en coreano.</span></p></div></header>
+ <nav class="stage-tabs learning-steps" id="steps" aria-label="활동 단계"></nav>
  <div class="progress" aria-hidden="true"><i id="bar" style="width:25%"></i></div>
  <section class="panel" id="stage" aria-live="polite"></section>
- <div class="actions">
+ <div class="actions learning-action-row">
   <button class="btn-reset" id="reset" type="button">처음부터 / Reiniciar</button>
   <div class="action-right">
    <button class="btn btn-sub" id="prev" type="button">이전</button>
