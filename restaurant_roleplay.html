@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fdfefd">
+<title>식당에서 주문하기 · Allbarun Korean</title>
+<style>
+:root{--learning-ink:#263c30;--learning-muted:#52634f;--learning-accent:#526c3d;--learning-line:#dfe6db;--learning-control-line:#c5d0bd;--learning-paper:#fdfefd;--learning-sheet:#fff;--learning-tint:#edf3e3;--learning-warm:#f3f7ed;--learning-selected:#e4edcf;--learning-radius:14px;--learning-radius-control:8px;--learning-shadow:0 3px 8px rgb(38 60 48 / 7%);--learning-font:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;padding:22px 24px 56px;background:var(--learning-paper);color:var(--learning-ink);font:16px/1.65 var(--learning-font);word-break:keep-all;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer;min-height:44px}button,summary{touch-action:manipulation}button:disabled{opacity:.45;cursor:default}button:focus-visible,summary:focus-visible{outline:2px solid var(--learning-accent);outline-offset:3px}[hidden]{display:none!important}
+.wrap{width:100%;max-width:1000px;margin:0 auto}.brand{font-size:16px;font-weight:750;letter-spacing:-.01em}.brand small{display:block;color:var(--learning-muted);font-size:12px;font-weight:400}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:0 0 18px;border-bottom:1px solid var(--learning-line)}.reset{background:white;border:1px solid var(--learning-control-line);color:var(--learning-muted);border-radius:6px;padding:7px 13px;font-size:14px}
+.learning-header{padding:30px 0 22px;border-bottom:1px solid var(--learning-line)}h1{font-size:clamp(26px,4vw,30px);line-height:1.3;font-weight:650;letter-spacing:-.025em;margin:0 0 3px}.subtitle{color:var(--learning-muted);font-size:15px;line-height:1.5;margin:0}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:22px 0 12px}.step{border:1px solid var(--learning-line);border-radius:8px;background:#fff;padding:12px 8px;text-align:center;font-size:13px;color:var(--learning-muted)}.step.active{background:var(--learning-ink);border-color:var(--learning-ink);color:#fff}.step .n{opacity:.65;margin-right:5px}.progress{height:4px;background:var(--learning-line);border-radius:999px;overflow:hidden}.fill{height:100%;width:20%;background:var(--learning-accent);transition:width .2s}
+.stage-head{padding:27px 0 13px}.stage-head h2{margin:0;font-size:22px;line-height:1.4}.stage-head .english{color:var(--learning-muted);font-size:14px;margin:0 0 4px}.panel{border:1px solid var(--learning-line);border-radius:var(--learning-radius);box-shadow:var(--learning-shadow);background:#fff;padding:24px;margin:0 0 14px}.panel h3{font-size:17px;margin:0 0 9px}.panel p{margin:8px 0 12px}.question{font-size:19px;font-weight:650;line-height:1.5}.muted,small{color:var(--learning-muted)}.label{font-weight:650;font-size:13px;color:var(--learning-accent);margin:0 0 10px!important}.hint{margin-top:14px;background:var(--learning-warm);border:1px solid var(--learning-line);border-radius:8px;padding:13px 15px}.hint p{margin:5px 0}.hint .pill{font-size:12px;font-weight:700;color:var(--learning-accent)}
+.choice{width:100%;min-height:48px;display:block;border:1px solid var(--learning-control-line);background:white;color:var(--learning-ink);text-align:left;border-radius:8px;padding:10px 14px;margin:7px 0}.choice:hover{border-color:var(--learning-accent);background:var(--learning-tint)}.choice.right,.choose.active{background:var(--learning-selected);border-color:var(--learning-accent)}.choice.wrong{border-color:#b56c62;background:#fff1ee}.status{color:var(--learning-accent);font-size:14px;margin-top:7px}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.menu-item{border:1px solid var(--learning-line);border-radius:12px;padding:14px;background:#fff}.menu-item.choose{width:100%;text-align:left}.menu-item.choose.active{border:2px solid var(--learning-accent);padding:13px}.item-head{display:flex;align-items:center;gap:12px}.emoji{font-size:34px;line-height:1.2}.item-title{font-weight:650;font-size:18px;display:block}.item-sub{color:var(--learning-muted);font-size:12px}.item-price{margin:7px 0 0;font-weight:600;font-size:14px}
+.qty{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}.qty button{width:45px;min-height:44px;border:1px solid var(--learning-control-line);background:white;border-radius:8px}.qty b{min-width:20px;text-align:center}.qty .more{background:var(--learning-tint);color:var(--learning-ink)}
+.receipt{border:1px solid var(--learning-line);background:var(--learning-warm);border-radius:10px;margin:15px 0;padding:16px}.receipt strong{display:block;margin-bottom:8px}.receipt .r{display:flex;justify-content:space-between;gap:12px;padding:2px 0}.receipt .total{margin-top:8px;padding-top:10px;border-top:1px solid var(--learning-control-line);font-weight:700;display:flex;justify-content:space-between}
+details.hints{margin:12px 0;border:1px solid var(--learning-line);border-radius:8px;background:white;padding:0}details.hints summary{padding:11px 14px;color:var(--learning-accent);font-size:14px;font-weight:650;cursor:pointer}details.hints .hint{margin:0 12px 12px}
+.twobuttons{display:grid;grid-template-columns:1fr 1fr;gap:12px}.twobuttons button{padding:16px 10px;background:white;border:1px solid var(--learning-control-line);border-radius:8px;line-height:1.7}.twobuttons button.active{background:var(--learning-selected);border-color:var(--learning-accent)}.primary{background:var(--learning-ink)!important;color:#fff!important;border-color:var(--learning-ink)!important}.primary:hover{background:#354a30!important}.secondary{background:white;border:1px solid var(--learning-control-line);border-radius:8px;color:var(--learning-ink)}.primary,.secondary{padding:10px 17px;border-radius:8px}.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:25px;padding-top:20px;border-top:1px solid var(--learning-line)}.actions button{min-width:132px}.footer{text-align:center;padding-top:35px;color:var(--learning-muted);font-size:13px}.end{background:var(--learning-tint);border:1px solid var(--learning-line);border-radius:10px;padding:17px;margin-top:16px}
+@media(max-width:660px){body{padding:20px 16px 38px}.top{padding-bottom:14px}.learning-header{padding:23px 0 17px}.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.step{padding:10px 8px}.stage-head{padding-top:20px}.panel{padding:15px}.items{gap:8px}.menu-item{padding:10px}.menu-item.choose.active{padding:9px}.item-head{align-items:flex-start;gap:7px}.emoji{font-size:26px}.item-title{font-size:16px}.item-price{font-size:13px}.qty{gap:8px}.qty button{width:42px}.actions button{min-width:100px;padding:9px 12px}}
+@media(max-width:380px){.items{grid-template-columns:1fr}.step{font-size:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}@media print{body{padding:0}.top,.steps,.progress,.actions,.hints,.footer{display:none!important}.panel{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body class="learning-material learning-speaking">
+<div class="wrap"><header class="top"><div class="brand">Allbarun Korean<small>한국어 말하기 · Korean speaking</small></div><button class="reset" onclick="resetAll()">처음부터</button></header>
+<div class="learning-header"><h1>식당에서 주문하기</h1><p class="subtitle">친구와 메뉴를 정하고 식당에서 주문해요. <span lang="en">Choose a meal, order, and pay in Korean.</span></p></div>
+<nav id="steps" class="steps" aria-label="학습 단계"></nav><div class="progress" aria-hidden="true"><div class="fill" id="fill"></div></div><section id="stage" aria-live="polite"></section>
+<div class="actions"><button id="back" class="secondary" onclick="go(step-1)">← 이전</button><span class="muted" id="position"></span><button id="next" class="primary" onclick="go(step+1)">다음 →</button></div>
+<footer class="footer">Allbarun Korean · Korean speaking practice</footer></div>
+<script>
+const labels=['복습','메뉴 제안','주문','포장·계산','역할 바꾸기'];
+const quiz=[
+ {q:'친구가 매운 음식을 잘 못 먹어요. 어떤 제안이 좋을까요?',a:['매운 떡볶이를 먹는 게 어때요?','김밥을 먹는 게 어때요?'],c:1,why:'친구가 매운 음식을 잘 못 먹으니까 김밥을 제안할 수 있어요.'},
+ {q:'날씨가 ___ 밖에서 식사하는 게 어때요? (좋다)',a:['좋는 데','좋은데','좋는데'],c:1,why:'좋다 → 좋은데. 형용사 뒤에 -(으)ㄴ데를 붙여요.'},
+ {q:'날씨가 ___ 시원한 물을 마시는 게 어때요? (덥다)',a:['더운데','덥는데','덥은데'],c:0,why:'덥다 → 더운데 (ㅂ 불규칙).'}
+];
+const foods=[
+ {icon:'🌶️',name:'떡볶이',en:'Tteokbokki',price:5000,unit:'인분',obj:'를'},
+ {icon:'🍙',name:'김밥',en:'Gimbap',price:4000,unit:'줄',obj:'을'},
+ {icon:'🥩',name:'불고기 덮밥',en:'Bulgogi rice bowl',price:9000,unit:'그릇',obj:'을'},
+ {icon:'💧',name:'물',en:'Water',price:0,unit:'병',obj:'을'}
+];
+let step=0,answers=[null,null,null],qty=[0,0,0,0],suggestion=null,mode='',paid=false,finished=false;
+const $=id=>document.getElementById(id),fmt=n=>n===0?'무료':n.toLocaleString('ko-KR')+'원';
+const count=['','한','두','세','네','다섯'];
+function quantityLabel(food, n){
+ // '인분'은 주문할 때 '1인분, 2인분'처럼 숫자와 붙여 씁니다.
+ return food.unit==='인분'?`${n}인분`:`${count[n]} ${food.unit}`;
+}
+function orderText(){
+ const selected=foods.flatMap((f,i)=>qty[i]?[`${f.name} ${quantityLabel(f,qty[i])}`]:[]);
+ return selected.length<2?selected.join(''):selected.slice(0,-1).join(', ')+'하고 '+selected[selected.length-1];
+}
+const total=()=>qty.reduce((n,q,i)=>n+q*foods[i].price,0),hasOrder=()=>qty.some(n=>n>0);
+function receipt(){return `<div class="receipt"><strong>주문 내역 · Order</strong>${foods.map((f,i)=>qty[i]?`<div class="r"><span>${f.name} × ${qty[i]}</span><span>${fmt(f.price*qty[i])}</span></div>`:'').join('')||'<p>아직 메뉴를 선택하지 않았어요.</p>'}<div class="total"><span>합계</span><span>${fmt(total())}</span></div></div>`}
+const hint=s=>`<details class="hints"><summary>필요할 때 예문 보기 · Show a model</summary><div class="hint"><span class="pill">새 예문 · New example</span><p>${s}</p></div></details>`;
+function title(a,en){return `<div class="stage-head"><h2>${a}</h2><p class="english" lang="en">${en}</p></div>`}
+function render(){
+ $('steps').innerHTML=labels.map((l,i)=>`<button class="step ${i===step?'active':''}" ${i===step?'aria-current="step"':''} onclick="go(${i})"><span class="n">0${i+1}</span>${l}</button>`).join('');
+ $('fill').style.width=(step+1)*20+'%';$('position').textContent=(step+1)+' / 5';$('back').disabled=step===0;$('next').disabled=step===4&&finished;$('next').textContent=step===4?'활동 마치기 ✓':'다음 →';
+ let out='';
+ if(step===0){out=title('먼저 복습해요','Choose an answer and say the whole sentence.')+quiz.map((q,i)=>`<article class="panel"><p class="label">문제 ${i+1}</p><p class="question">${q.q}</p>${q.a.map((a,j)=>`<button class="choice ${answers[i]===j?(j===q.c?'right':'wrong'):''}" aria-pressed="${answers[i]===j}" onclick="answer(${i},${j})">${['①','②','③'][j]} ${a}</button>`).join('')}<p class="status">${answers[i]===null?'':answers[i]===q.c?'✓ '+q.why:'다시 생각해 보세요.'}</p></article>`).join('')}
+ if(step===1){out=title('친구와 뭐 먹을까요?','Choose a dish. Suggest it and say why.')+`<article class="panel"><p class="label">친구 · Friend</p><p class="question">배고픈데, 오늘 뭐 먹을까요?</p><div class="items">${foods.slice(0,3).map((f,i)=>`<button class="menu-item choose ${suggestion===i?'active':''}" aria-pressed="${suggestion===i}" onclick="selectDish(${i})"><span class="item-head"><span class="emoji">${f.icon}</span><span><span class="item-title">${f.name}</span><span class="item-sub">${f.en}</span></span></span></button>`).join('')}</div>${suggestion===null?'<p class="muted">음식을 하나 골라 보세요.</p>':`<p>고른 메뉴: <b>${foods[suggestion].name}</b>. 먼저 문장으로 제안해 보세요.</p>${hint(`${foods[suggestion].name}${foods[suggestion].obj} 먹는 게 어때요?<br>저는 ${foods[suggestion].name}${foods[suggestion].obj} 좋아해요.`)}`}<p class="question">좋아요! 그런데 집에 재료가 없어요. 어떻게 할까요?</p>${hint('집에 재료가 없는데 식당에 가는 게 어때요?')}</article>`}
+ if(step===2){out=title('뭘 드릴까요?','Choose food and quantity, then say your order.')+`<article class="panel"><p class="label">직원 · Server</p><p class="question">어서 오세요. 뭘 드릴까요?</p><div class="items">${foods.map((f,i)=>`<div class="menu-item"><div class="item-head"><span class="emoji">${f.icon}</span><span><span class="item-title">${f.name}</span><span class="item-sub">${f.en}</span></span></div><div class="item-price">${fmt(f.price)} / ${f.unit}</div><div class="qty"><button aria-label="${f.name} 수량 줄이기" onclick="change(${i},-1)" ${qty[i]===0?'disabled':''}>−</button><b>${qty[i]}</b><button aria-label="${f.name} 수량 늘리기" class="more" onclick="change(${i},1)" ${qty[i]===5?'disabled':''}>+</button></div></div>`).join('')}</div><p class="muted" style="font-size:13px">※ 메뉴와 가격은 연습용입니다. 1인분은 <b>일 인분</b>, 2인분은 <b>이 인분</b>이라고 읽어요. 김밥은 한 줄, 두 줄이라고 말해요.</p>${receipt()}${hint(hasOrder()?orderText()+' 주세요. / '+orderText()+' 주문할게요.':'떡볶이 1인분하고 김밥 한 줄 주세요.')}<p class="question">더 필요한 거 있으세요?</p>${hint('물 한 병 더 주세요. / 아니요, 괜찮아요.')}</article>`}
+ if(step===3){out=title('포장할까요? 계산할까요?','Choose dine-in or takeout, then pay.')+`<article class="panel"><p class="label">직원 · Server</p><p class="question">드시고 가세요? 포장해 드릴까요?</p><div class="twobuttons"><button class="${mode==='in'?'active':''}" aria-pressed="${mode==='in'}" onclick="choose('in')">🍽️ 먹고 가기<small style="display:block">Dine in</small></button><button class="${mode==='out'?'active':''}" aria-pressed="${mode==='out'}" onclick="choose('out')">🥡 포장하기<small style="display:block">Takeout</small></button></div>${hint(mode==='in'?'여기서 먹고 갈게요.':mode==='out'?'포장해 주세요.':'여기서 먹고 갈게요. / 포장해 주세요.')}<div id="payment">${mode?`<p class="question">직원에게 계산을 부탁해 보세요.</p>${hint('계산해 주세요. / 영수증도 주세요.')}${receipt()}${hasOrder()?`<p class="question">모두 ${fmt(total())}입니다. 어떻게 결제하시겠어요?</p>${hint('카드로 결제할게요. / 현금으로 낼게요.')}<button class="primary" onclick="pay()">결제 완료</button>${paid?'<p class="status" role="status">✓ 감사합니다. 안녕히 가세요!</p>':''}`:'<p class="muted">주문 단계에서 음식을 먼저 골라 주세요.</p><button class="secondary" onclick="go(2)">메뉴 고르기</button>'}`:''}</div></article>`}
+ if(step===4){const price=fmt(foods[1].price*2);out=title('이번에는 직원이 되어 보세요','Switch roles. Ask the guest questions.')+`<article class="panel"><p class="label">새 상황 · New situation</p><p class="question">손님이 김밥 두 줄을 포장하려고 해요.</p><p>1. 무엇을 주문할지 물어보세요.</p><p>2. 여기서 먹을지 포장할지 물어보세요.</p><p>3. 가격(<b>${price}</b>)을 알려 주세요.</p>${hint('어서 오세요. 뭘 드릴까요?<br>드시고 가세요? 포장해 드릴까요?<br>모두 팔천 원입니다.')}<p class="question">왜 그 메뉴를 골랐어요?</p><p class="muted">역할을 바꾼 뒤 이번에는 손님으로 대답해 보세요.</p>${hint('김밥을 좋아하는데 시간이 없어서 포장하려고 해요.')}${finished?'<div class="end">수고했어요! 다음에는 힌트 없이 말해 보세요.</div>':''}</article>`}
+ $('stage').innerHTML=out;
+}
+function go(n){if(n===5){finished=true;render();return}if(n<0||n>4)return;step=n;render();window.scrollTo({top:0,behavior:'smooth'})}
+function answer(i,j){answers[i]=j;render()}
+function selectDish(i){suggestion=i;render()}
+function change(i,d){qty[i]=Math.min(5,Math.max(0,qty[i]+d));paid=false;render()}
+function choose(v){mode=v;paid=false;render()}
+function pay(){paid=true;render()}
+function resetAll(){if(!confirm('선택한 내용을 모두 초기화할까요?'))return;step=0;answers=[null,null,null];qty=[0,0,0,0];suggestion=null;mode='';paid=false;finished=false;render();window.scrollTo({top:0,behavior:'smooth'})}
+render();
+</script></body></html>
