@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Allbarun Korean | Travel speaking</title><style>
 :root{--ink:#263c30;--muted:#52634f;--accent:#526c3d;--line:#dfe6db;--control:#c5d0bd;--paper:#fdfefd;--tint:#edf3e3;--selected:#e4edcf;--font:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--font);word-break:keep-all;overflow-wrap:anywhere}main{max-width:960px;margin:auto;padding:32px 20px 48px}header{padding:0 0 24px;border-bottom:1px solid var(--line);margin-bottom:28px}h1{font-size:30px;line-height:1.3;font-weight:600;letter-spacing:-.025em;margin:0}h2{font-size:22px;line-height:1.4;font-weight:600;margin:12px 0 20px}p{margin:0 0 18px}header p{font-size:15px;color:var(--muted);margin:0}.back{display:flex;width:fit-content;align-items:center;min-height:44px;margin-bottom:8px;color:var(--muted);font-size:15px;text-decoration:none}a{color:var(--accent);text-underline-offset:4px}.muted,small,footer{color:var(--muted)}button,select,textarea,input{font:inherit;color:inherit}button{min-height:44px;padding:10px 14px;border:1px solid var(--control);border-radius:8px;background:#fff;cursor:pointer}button:hover{background:var(--tint);border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}.days{display:grid;grid-template-columns:1fr 1fr;margin-bottom:36px;border:1px solid var(--line)}.days button{position:relative;border:0;border-radius:0;color:var(--muted);background:transparent;font-size:15px}.days button+button{border-left:1px solid var(--line)}.days button.active{color:var(--ink);background:#fff;font-weight:600}.days button.active:after{content:'';position:absolute;bottom:0;left:12px;right:12px;height:3px;background:var(--accent)}section{margin:0 0 36px;padding:0 0 36px;border-bottom:1px solid var(--line)}.scene{font-size:24px;line-height:1.5;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;margin:24px 0}.tag{font-size:12px;font-weight:700;color:var(--muted)}#hint{padding:16px;background:var(--tint);border-radius:12px;margin-top:16px}#hintstate{font-size:14px;margin-top:10px}.actions,.nav{display:flex;gap:8px;flex-wrap:wrap}.nav{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);justify-content:space-between}.primary{background:var(--ink);color:white;border-color:var(--ink);min-width:160px}.primary:hover{background:#354a30;color:#fff}textarea,select{width:100%;padding:10px;border:1px solid var(--control);border-radius:8px;background:#fff}textarea{min-height:100px;caret-color:var(--accent)}label{display:block;margin:18px 0}details{margin-top:24px;border:1px solid var(--line);border-radius:14px;padding:16px}summary{min-height:44px;cursor:pointer;font-weight:600}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:12px;border-bottom:1px solid var(--line);text-align:left;min-width:120px}.scroll{overflow:auto;margin-top:20px}footer{font-size:13px} [hidden]{display:none!important}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}::selection{background:var(--selected)}@media(max-width:620px){main{padding:24px 16px 40px}h1{font-size:26px}.scene{padding:20px;font-size:21px}.days button{padding:12px 8px}header{padding-bottom:20px}.actions button{flex:1}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style><main><header><a class="back" href="https://hanim-korean.github.io/korean-lessons/learn/index.html">자료 목록</a><h1>한국 여행 다시 말하기</h1><p>Travel Korean · Lucy · 9–10 December 2026</p></header><nav class="days" aria-label="수업 날짜"><button id="d0" onclick="switchDay(0)">DAY 1 · 호텔</button><button id="d1" onclick="switchDay(1)">DAY 2 · 세금 환급</button></nav><section><div id="meta" class="tag"></div><h2 id="heading"></h2><p id="goal"></p><div class="scene" id="scene"></div><p id="task"></p><div class="actions"><button onclick="reveal(1)">단어 힌트 · Word hint</button><button onclick="reveal(2)">문장 예시 · Model</button></div><div id="hint" hidden></div><p class="muted" id="hintstate"></p><div class="nav"><button id="prev" onclick="move(-1)">← 이전</button><button id="next" class="primary" onclick="move(1)">다음 →</button></div></section><footer>Allbarun Korean · with Hanim</footer></main><script>
+</style><main><header><a class="back" href="https://hanim-korean.github.io/korean-lessons/learn/index.html">자료 목록</a><h1>한국 여행 다시 말하기</h1><p>Travel Korean · Lucy · 9–10 December 2026</p></header><nav class="days" aria-label="수업 날짜"><button id="d0" onclick="switchDay(0)">DAY 1 · 호텔</button><button id="d1" onclick="switchDay(1)">DAY 2 · 세금 환급</button></nav><p id="connectionStatus" role="status" class="muted" style="font-size:14px"></p><section><div id="meta" class="tag"></div><h2 id="heading"></h2><p id="goal"></p><div class="scene" id="scene"></div><p id="task"></p><div class="actions"><button onclick="reveal(1)">단어 힌트 · Word hint</button><button onclick="reveal(2)">문장 예시 · Model</button></div><div id="hint" hidden></div><p class="muted" id="hintstate"></p><div class="nav"><button id="prev" onclick="move(-1)">← 이전</button><button id="next" class="primary" onclick="move(1)">다음 →</button></div></section><footer>Allbarun Korean · with Hanim</footer></main><script>
 const data=[[
 ['실제 경험 회상','호텔에서 어떤 말을 했어요?','기억나는 실제 대화를 말해 보세요. Remember your real conversation.','예약, 체크인','예약했어요. 체크인하고 싶어요.'],
 ['체크인','직원: 안녕하세요. 무엇을 도와드릴까요?','예약한 손님이에요. 체크인을 요청하세요. You have a reservation.','예약 / 체크인','안녕하세요. 예약했어요. 체크인하고 싶어요.'],
@@ -20,4 +20,80 @@ const data=[[
 ['많이','직원: 기념품을 얼마나 샀어요?','You bought a lot of souvenirs.','기념품 / 많이 / 사다','기념품을 많이 샀어요.'],
 ['과거형','직원: 쇼핑은 어땠어요?','It was fun, but the store was crowded.','재미있다 / 사람이 많다','재미있었어요. 하지만 사람이 많았어요.'],
 ['마무리','직원: 여권과 영수증을 보여 주세요.','Respond naturally. You have both.','여기 / 있다','네, 여기 있어요. 감사합니다.']
-]];let day=0,idx=0,records={},statusText='';const $=id=>document.getElementById(id);try{records=JSON.parse(localStorage.getItem('allbarun-lucy-travel-v1')||'{}')}catch(e){}const key=()=>day+'-'+idx;const blank=()=>({first:'',level:'미관찰',result:'미확인',after:'',hint:0});function refresh(){try{records=JSON.parse(localStorage.getItem('allbarun-lucy-travel-v1')||'{}')}catch(e){}}function rec(){return records[key()]||(records[key()]=blank())}function persist(){try{localStorage.setItem('allbarun-lucy-travel-v1',JSON.stringify(records));statusText='이 브라우저에 저장됨'}catch(e){statusText='자동 저장 실패: JSON을 저장하세요.'}}function render(){refresh();let a=data[day][idx],r=rec();$('prev').disabled=idx===0;$('next').disabled=idx===data[day].length-1;$('d0').setAttribute('aria-pressed',day===0);$('d1').setAttribute('aria-pressed',day===1);$('d0').className=day===0?'active':'';$('d1').className=day===1?'active':'';$('meta').textContent=`DAY ${day+1} · ${idx+1} / ${data[day].length} · 새 활동 / New activity`;$('heading').textContent=a[0];$('goal').textContent=day?'먼저 혼자 말해 보세요. Try without help first.':'말해 보고 필요하면 힌트를 사용하세요. Speak, then use hints if needed.';$('scene').textContent=a[1];$('task').textContent=a[2];$('hint').hidden=true;$('hintstate').textContent=r.hint?'이 카드에서 이미 힌트를 열었어요.':'';persist()}function switchDay(d){day=d;idx=0;render()}function move(n){idx=Math.max(0,Math.min(data[day].length-1,idx+n));render()}function reveal(n){refresh();let r=rec();r.hint=Math.max(r.hint,n);$('hint').hidden=false;$('hint').textContent=(n===1?'단어 힌트: ':'새 예문: ')+data[day][idx][n+2];$('hintstate').textContent='힌트 공개 기록됨';persist()}window.addEventListener('storage',e=>{if(e.key==='allbarun-lucy-travel-v1'){refresh();let r=rec();for(let f of ['first','level','result','after'])if($(f))$(f).value=r[f];}});render();</script></html>
+]];let day=0,idx=0,records={},statusText='';const $=id=>document.getElementById(id);try{records=JSON.parse(localStorage.getItem('allbarun-lucy-travel-v1')||'{}')}catch(e){}const key=()=>day+'-'+idx;const blank=()=>({first:'',level:'미관찰',result:'미확인',after:'',hint:0});function refresh(){try{records=JSON.parse(localStorage.getItem('allbarun-lucy-travel-v1')||'{}')}catch(e){}}function rec(){return records[key()]||(records[key()]=blank())}function persist(){try{localStorage.setItem('allbarun-lucy-travel-v1',JSON.stringify(records));statusText='이 브라우저에 저장됨'}catch(e){statusText='자동 저장 실패: JSON을 저장하세요.'}}function render(){refresh();let a=data[day][idx],r=rec();$('prev').disabled=idx===0;$('next').disabled=idx===data[day].length-1;$('d0').setAttribute('aria-pressed',day===0);$('d1').setAttribute('aria-pressed',day===1);$('d0').className=day===0?'active':'';$('d1').className=day===1?'active':'';$('meta').textContent=`DAY ${day+1} · ${idx+1} / ${data[day].length} · 새 활동 / New activity`;$('heading').textContent=a[0];$('goal').textContent=day?'먼저 혼자 말해 보세요. Try without help first.':'말해 보고 필요하면 힌트를 사용하세요. Speak, then use hints if needed.';$('scene').textContent=a[1];$('task').textContent=a[2];$('hint').hidden=true;$('hintstate').textContent=r.hint?'이 카드에서 이미 힌트를 열었어요.':'';persist()}function switchDay(d){day=d;idx=0;render()}function move(n){idx=Math.max(0,Math.min(data[day].length-1,idx+n));render()}function reveal(n){refresh();let r=rec();r.hint=Math.max(r.hint,n);$('hint').hidden=false;$('hint').textContent=(n===1?'단어 힌트: ':'새 예문: ')+data[day][idx][n+2];$('hintstate').textContent='힌트 공개 기록됨';persist()}window.addEventListener('storage',e=>{if(e.key==='allbarun-lucy-travel-v1'){refresh();let r=rec();for(let f of ['first','level','result','after'])if($(f))$(f).value=r[f];}});render();</script><script>(()=>{
+'use strict';
+const tutorMode=!!document.getElementById('tutor');
+const status=document.getElementById('connectionStatus');
+const SESSION_KEY='allbarun-lucy-link-v1';
+const rand=()=>Array.from(crypto.getRandomValues(new Uint8Array(24)),n=>n.toString(16).padStart(2,'0')).join('');
+const say=s=>status.textContent=s;
+let peer,connection,connecting=false,authenticated=false,session;
+function load(k,otherwise){try{return JSON.parse(localStorage.getItem(k))||otherwise}catch{return otherwise}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{say('연결 기록을 저장하지 못했어요. 브라우저 저장 설정을 확인해 주세요.');return false}}
+if(tutorMode){
+ session=load(SESSION_KEY,null);
+ if(!session||!/^ak-[a-f0-9]{48}$/.test(session.id)||! /^[a-f0-9]{48}$/.test(session.token)){
+ session={id:'ak-'+rand(),token:rand()};save(SESSION_KEY,session);
+ }
+ const url=new URL('https://hanim-korean.github.io/korean-lessons/lucy_travel_roleplay_dec09_10.html');
+ url.hash=new URLSearchParams({room:session.id,key:session.token}).toString();
+ document.getElementById('studentLink').value=url.href;
+ document.getElementById('copyStudentLink').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(url.href);say('학생 연결 링크를 복사했습니다. 이 화면을 열어 두세요.')}catch{document.getElementById('studentLink').select();say('선택된 연결 링크를 복사해 주세요.')}
+ });
+}else{
+ const p=new URLSearchParams(location.hash.slice(1));
+ session={id:p.get('room'),token:p.get('key')};
+ if(!/^ak-[a-f0-9]{48}$/.test(session.id)||! /^[a-f0-9]{48}$/.test(session.token)){say('개인 연습');return}
+}
+const queueKey='allbarun-lucy-hints-'+session.id;
+let pending=load(queueKey,{});
+function flush(){if(connection?.open&&authenticated)for(const [k,n] of Object.entries(pending))connection.send({type:'hint',key:k,hint:n})}
+if(!tutorMode){
+ const originalReveal=window.reveal;
+ window.reveal=function(n){originalReveal(n);const k=key();pending[k]=Math.max(pending[k]||0,n);save(queueKey,pending);flush();if(!authenticated)say('연결 대기 중 · 힌트 기록을 보관하고 있어요.')};
+}
+function acceptHint(msg,c){
+ if(!msg||msg.type!=='hint'||!/^[01]-[0-7]$/.test(msg.key)||![1,2].includes(msg.hint))return;
+ refresh();const r=records[msg.key]||(records[msg.key]=blank());r.hint=Math.max(r.hint||0,msg.hint);persist();
+ if(msg.key===key())document.getElementById('hintstate').textContent='학생이 연 힌트: '+(r.hint===2?'문장 예시':'단어');
+ // Only a receipt is returned. Observation fields are never sent to the student.
+ c.send({type:'ack',key:msg.key,hint:msg.hint});
+ say('학생 연결됨 · 힌트 자동 반영 '+new Date().toLocaleTimeString('ko-KR'));
+ if(document.querySelector('#compare table'))showCompare();
+}
+function connect(){
+ if(tutorMode||!peer?.open||connection?.open||connecting)return;
+ connecting=true;authenticated=false;say('수업에 연결하고 있어요.');
+ const c=peer.connect(session.id,{reliable:true,serialization:'json'});connection=c;
+ const timeout=setTimeout(()=>{if(!authenticated){c.close();connecting=false;say('연결 대기 중 · 수업 기록 화면이 열려 있는지 확인해 주세요.')}},15000);
+ c.on('open',()=>c.send({type:'hello',token:session.token}));
+ c.on('data',msg=>{
+ if(msg?.type==='ready'){clearTimeout(timeout);authenticated=true;connecting=false;say('수업 연결됨 · 힌트가 자동으로 전달돼요.');flush()}
+ else if(authenticated&&msg?.type==='ack'&&/^[01]-[0-7]$/.test(msg.key)&&[1,2].includes(msg.hint)){
+ if((pending[msg.key]||0)<=msg.hint){delete pending[msg.key];save(queueKey,pending)}
+ say(Object.keys(pending).length?'힌트 기록을 보내고 있어요.':'수업 연결됨 · 힌트 전달 완료');
+ }
+ });
+ function lost(){clearTimeout(timeout);if(connection===c){connecting=false;authenticated=false;connection=null;say('연결 대기 중 · 다시 연결되면 기록을 보내요.')}}
+ c.on('close',lost);c.on('error',lost);
+}
+function start(){
+ if(typeof Peer==='undefined'){say('수업 연결을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.');return}
+ peer=new Peer(tutorMode?session.id:undefined,{secure:true,debug:0});
+ peer.on('open',()=>{say(tutorMode?'학생 연결 대기 중 · 아래 링크를 학생에게 보내세요.':'수업에 연결하고 있어요.');connect()});
+ peer.on('error',e=>{connecting=false;say(e.type==='unavailable-id'?'이 기록 화면이 다른 탭에서 열려 있습니다. 중복 탭을 닫고 새로고침하세요.':'연결 대기 중 · 네트워크를 확인해 주세요.')});
+ peer.on('connection',c=>{
+ if(!tutorMode){c.close();return}
+ let valid=false;const timer=setTimeout(()=>{if(!valid)c.close()},10000);
+ c.on('data',msg=>{
+ if(!valid){if(msg?.type==='hello'&&msg.token===session.token){valid=true;clearTimeout(timer);c.send({type:'ready'});say('학생 연결됨 · 힌트를 자동으로 기록합니다.')}else c.close();return}
+ acceptHint(msg,c);
+ });c.on('close',()=>{clearTimeout(timer);if(valid)say('학생 연결 끊김 · 재연결 대기 중')});c.on('error',()=>clearTimeout(timer));
+ });
+ setInterval(()=>{if(peer.destroyed)return;if(peer.disconnected)peer.reconnect();else connect()},8000);
+}
+say('수업 연결을 준비하고 있어요.');
+const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';script.onload=start;script.onerror=()=>say('수업 연결을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');document.head.appendChild(script);
+})();
+</script></html>
