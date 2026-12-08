@@ -26,7 +26,7 @@ const tutorMode=!!document.getElementById('tutor');
 const status=document.getElementById('connectionStatus');
 const SESSION_KEY='allbarun-lucy-link-v1';
 const rand=()=>Array.from(crypto.getRandomValues(new Uint8Array(24)),n=>n.toString(16).padStart(2,'0')).join('');
-const say=s=>status.textContent=s;
+const say=s=>{status.textContent=s;status.hidden=!tutorMode&&/^(수업 연결됨|힌트 기록을 보내고)/.test(s)};
 let peer,connection,connecting=false,authenticated=false,session;
 function load(k,otherwise){try{return JSON.parse(localStorage.getItem(k))||otherwise}catch{return otherwise}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{say('연결 기록을 저장하지 못했어요. 브라우저 저장 설정을 확인해 주세요.');return false}}
@@ -48,8 +48,18 @@ if(tutorMode){
 }
 const queueKey='allbarun-lucy-hints-'+session.id;
 let pending=load(queueKey,{});
+function sendPosition(){if(!tutorMode&&connection?.open&&authenticated)connection.send({type:'position',day,idx})}
+function acceptPosition(msg){
+ if(!msg||msg.type!=='position'||!Number.isInteger(msg.day)||!Number.isInteger(msg.idx)||!data[msg.day]||msg.idx<0||msg.idx>=data[msg.day].length)return;
+ if(day===msg.day&&idx===msg.idx)return;
+ // Save visible fields to the old card before following the student's card.
+ refresh();const current=rec();for(const f of ['first','level','result','after'])current[f]=$(f).value;persist();
+ day=msg.day;idx=msg.idx;render();
+ say('학생 카드에 맞춰 이동했습니다. · DAY '+(day+1)+' · '+(idx+1)+' / '+data[day].length);
+}
 function flush(){if(connection?.open&&authenticated)for(const [k,n] of Object.entries(pending))connection.send({type:'hint',key:k,hint:n&2?2:1,hints:[1,2].filter(h=>n&h)})}
 if(!tutorMode){
+ const originalRender=window.render;window.render=function(){originalRender();sendPosition()};
  const originalReveal=window.reveal;
  window.reveal=function(n){originalReveal(n);const k=key();pending[k]=(pending[k]||0)|n;save(queueKey,pending);flush();if(!authenticated)say('연결 대기 중 · 힌트 기록을 보관하고 있어요.')};
 }
@@ -70,7 +80,7 @@ function connect(){
  const timeout=setTimeout(()=>{if(!authenticated){c.close();connecting=false;say('연결 대기 중 · 수업 기록 화면이 열려 있는지 확인해 주세요.')}},15000);
  c.on('open',()=>c.send({type:'hello',token:session.token}));
  c.on('data',msg=>{
- if(msg?.type==='ready'){clearTimeout(timeout);authenticated=true;connecting=false;say('수업 연결됨 · 힌트가 자동으로 전달돼요.');flush()}
+ if(msg?.type==='ready'){clearTimeout(timeout);authenticated=true;connecting=false;say('수업 연결됨 · 힌트가 자동으로 전달돼요.');sendPosition();flush()}
  else if(authenticated&&msg?.type==='ack'&&/^[01]-[0-7]$/.test(msg.key)&&[1,2].includes(msg.hint)){
  const acknowledged=Array.isArray(msg.hints)?msg.hints:[msg.hint];if(!acknowledged.every(n=>n===1||n===2))return;
  const mask=acknowledged.reduce((a,n)=>a|n,0);pending[msg.key]=(pending[msg.key]||0)&~mask;if(!pending[msg.key])delete pending[msg.key];save(queueKey,pending);
@@ -90,7 +100,7 @@ function start(){
  let valid=false;const timer=setTimeout(()=>{if(!valid)c.close()},10000);
  c.on('data',msg=>{
  if(!valid){if(msg?.type==='hello'&&msg.token===session.token){valid=true;clearTimeout(timer);c.send({type:'ready'});say('학생 연결됨 · 힌트를 자동으로 기록합니다.')}else c.close();return}
- acceptHint(msg,c);
+ if(msg?.type==='position')acceptPosition(msg);else acceptHint(msg,c);
  });c.on('close',()=>{clearTimeout(timer);if(valid)say('학생 연결 끊김 · 재연결 대기 중')});c.on('error',()=>clearTimeout(timer));
  });
  setInterval(()=>{if(peer.destroyed)return;if(peer.disconnected)peer.reconnect();else connect()},8000);
