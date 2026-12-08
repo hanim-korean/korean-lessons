@@ -20,7 +20,7 @@ const data=[[
 ['많이','직원: 기념품을 얼마나 샀어요?','You bought a lot of souvenirs.','기념품 / 많이 / 사다','기념품을 많이 샀어요.'],
 ['과거형','직원: 쇼핑은 어땠어요?','It was fun, but the store was crowded.','재미있다 / 사람이 많다','재미있었어요. 하지만 사람이 많았어요.'],
 ['마무리','직원: 여권과 영수증을 보여 주세요.','Respond naturally. You have both.','여기 / 있다','네, 여기 있어요. 감사합니다.']
-]];let day=0,idx=0,records={},statusText='';const $=id=>document.getElementById(id);try{records=JSON.parse(localStorage.getItem('allbarun-lucy-travel-v1')||'{}')}catch(e){}const key=()=>day+'-'+idx;const blank=()=>({first:'',level:'미관찰',result:'미확인',after:'',hint:0});function refresh(){try{records=JSON.parse(localStorage.getItem('allbarun-lucy-travel-v1')||'{}')}catch(e){}}function rec(){return records[key()]||(records[key()]=blank())}function persist(){try{localStorage.setItem('allbarun-lucy-travel-v1',JSON.stringify(records));statusText='이 브라우저에 저장됨'}catch(e){statusText='자동 저장 실패: JSON을 저장하세요.'}}function render(){refresh();let a=data[day][idx],r=rec();$('prev').disabled=idx===0;$('next').disabled=idx===data[day].length-1;$('d0').setAttribute('aria-pressed',day===0);$('d1').setAttribute('aria-pressed',day===1);$('d0').className=day===0?'active':'';$('d1').className=day===1?'active':'';$('meta').textContent=`DAY ${day+1} · ${idx+1} / ${data[day].length} · 새 활동 / New activity`;$('heading').textContent=a[0];$('goal').textContent=day?'먼저 혼자 말해 보세요. Try without help first.':'말해 보고 필요하면 힌트를 사용하세요. Speak, then use hints if needed.';$('scene').textContent=a[1];$('task').textContent=a[2];$('hint').hidden=true;$('hintstate').textContent=r.hint?'이 카드에서 이미 힌트를 열었어요.':'';persist()}function switchDay(d){day=d;idx=0;render()}function move(n){idx=Math.max(0,Math.min(data[day].length-1,idx+n));render()}function reveal(n){refresh();let r=rec();r.hint=Math.max(r.hint,n);$('hint').hidden=false;$('hint').textContent=(n===1?'단어 힌트: ':'새 예문: ')+data[day][idx][n+2];$('hintstate').textContent='힌트 공개 기록됨';persist()}window.addEventListener('storage',e=>{if(e.key==='allbarun-lucy-travel-v1'){refresh();let r=rec();for(let f of ['first','level','result','after'])if($(f))$(f).value=r[f];}});render();</script><script>(()=>{
+]];let day=0,idx=0,records={},statusText='';const $=id=>document.getElementById(id);try{records=JSON.parse(localStorage.getItem('allbarun-lucy-travel-v1')||'{}')}catch(e){}const key=()=>day+'-'+idx;const blank=()=>({first:'',level:'미관찰',result:'미확인',after:'',hint:0,hints:[]});function hintList(r){return Array.isArray(r.hints)?r.hints.filter(n=>n===1||n===2):(r.hint?[r.hint]:[])}function addHints(r,items){const unknown=r.hintLegacyUnknown||(!Array.isArray(r.hints)&&r.hint===2);r.hints=[...new Set([...hintList(r),...items])].sort();r.hint=Math.max(0,...r.hints);r.hintLegacyUnknown=!!unknown&&!r.hints.includes(1)}function hintText(r){let names=hintList(r).map(n=>n===1?'단어 힌트':'문장 예시');let text=names.join(' · ')||'없음';if((r.hintLegacyUnknown||(!Array.isArray(r.hints)&&r.hint===2))&&!hintList(r).includes(1))text+=' (이전 기록: 단어 힌트 사용 여부 미확인)';return text}function updateHintState(r){$('hintstate').textContent='연 힌트: '+hintText(r)}function refresh(){try{records=JSON.parse(localStorage.getItem('allbarun-lucy-travel-v1')||'{}')}catch(e){}}function rec(){return records[key()]||(records[key()]=blank())}function persist(){try{localStorage.setItem('allbarun-lucy-travel-v1',JSON.stringify(records));statusText='이 브라우저에 저장됨'}catch(e){statusText='자동 저장 실패: JSON을 저장하세요.'}}function render(){refresh();let a=data[day][idx],r=rec();$('prev').disabled=idx===0;$('next').disabled=idx===data[day].length-1;$('d0').setAttribute('aria-pressed',day===0);$('d1').setAttribute('aria-pressed',day===1);$('d0').className=day===0?'active':'';$('d1').className=day===1?'active':'';$('meta').textContent=`DAY ${day+1} · ${idx+1} / ${data[day].length} · 새 활동 / New activity`;$('heading').textContent=a[0];$('goal').textContent=day?'먼저 혼자 말해 보세요. Try without help first.':'말해 보고 필요하면 힌트를 사용하세요. Speak, then use hints if needed.';$('scene').textContent=a[1];$('task').textContent=a[2];$('hint').hidden=true;updateHintState(r);persist()}function switchDay(d){day=d;idx=0;render()}function move(n){idx=Math.max(0,Math.min(data[day].length-1,idx+n));render()}function reveal(n){refresh();let r=rec();addHints(r,[n]);$('hint').hidden=false;$('hint').textContent=(n===1?'단어 힌트: ':'새 예문: ')+data[day][idx][n+2];updateHintState(r);persist()}window.addEventListener('storage',e=>{if(e.key==='allbarun-lucy-travel-v1'){refresh();let r=rec();for(let f of ['first','level','result','after'])if($(f))$(f).value=r[f];updateHintState(r);}});render();</script><script>(()=>{
 'use strict';
 const tutorMode=!!document.getElementById('tutor');
 const status=document.getElementById('connectionStatus');
@@ -48,17 +48,18 @@ if(tutorMode){
 }
 const queueKey='allbarun-lucy-hints-'+session.id;
 let pending=load(queueKey,{});
-function flush(){if(connection?.open&&authenticated)for(const [k,n] of Object.entries(pending))connection.send({type:'hint',key:k,hint:n})}
+function flush(){if(connection?.open&&authenticated)for(const [k,n] of Object.entries(pending))connection.send({type:'hint',key:k,hint:n&2?2:1,hints:[1,2].filter(h=>n&h)})}
 if(!tutorMode){
  const originalReveal=window.reveal;
- window.reveal=function(n){originalReveal(n);const k=key();pending[k]=Math.max(pending[k]||0,n);save(queueKey,pending);flush();if(!authenticated)say('연결 대기 중 · 힌트 기록을 보관하고 있어요.')};
+ window.reveal=function(n){originalReveal(n);const k=key();pending[k]=(pending[k]||0)|n;save(queueKey,pending);flush();if(!authenticated)say('연결 대기 중 · 힌트 기록을 보관하고 있어요.')};
 }
 function acceptHint(msg,c){
  if(!msg||msg.type!=='hint'||!/^[01]-[0-7]$/.test(msg.key)||![1,2].includes(msg.hint))return;
- refresh();const r=records[msg.key]||(records[msg.key]=blank());r.hint=Math.max(r.hint||0,msg.hint);persist();
- if(msg.key===key())document.getElementById('hintstate').textContent='학생이 연 힌트: '+(r.hint===2?'문장 예시':'단어');
+ if(msg.hints!==undefined&&(!Array.isArray(msg.hints)||!msg.hints.length||!msg.hints.every(n=>n===1||n===2)))return;
+ refresh();const r=records[msg.key]||(records[msg.key]=blank());addHints(r,msg.hints||[msg.hint]);persist();
+ if(msg.key===key())updateHintState(r);
  // Only a receipt is returned. Observation fields are never sent to the student.
- c.send({type:'ack',key:msg.key,hint:msg.hint});
+ c.send({type:'ack',key:msg.key,hint:msg.hint,hints:msg.hints||[msg.hint]});
  say('학생 연결됨 · 힌트 자동 반영 '+new Date().toLocaleTimeString('ko-KR'));
  if(document.querySelector('#compare table'))showCompare();
 }
@@ -71,7 +72,8 @@ function connect(){
  c.on('data',msg=>{
  if(msg?.type==='ready'){clearTimeout(timeout);authenticated=true;connecting=false;say('수업 연결됨 · 힌트가 자동으로 전달돼요.');flush()}
  else if(authenticated&&msg?.type==='ack'&&/^[01]-[0-7]$/.test(msg.key)&&[1,2].includes(msg.hint)){
- if((pending[msg.key]||0)<=msg.hint){delete pending[msg.key];save(queueKey,pending)}
+ const acknowledged=Array.isArray(msg.hints)?msg.hints:[msg.hint];if(!acknowledged.every(n=>n===1||n===2))return;
+ const mask=acknowledged.reduce((a,n)=>a|n,0);pending[msg.key]=(pending[msg.key]||0)&~mask;if(!pending[msg.key])delete pending[msg.key];save(queueKey,pending);
  say(Object.keys(pending).length?'힌트 기록을 보내고 있어요.':'수업 연결됨 · 힌트 전달 완료');
  }
  });
