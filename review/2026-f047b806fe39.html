@@ -24,7 +24,7 @@ function installDownload(){
 const response=await fetch('./f047b806fe39-original.html');
 const original=await response.text();
 if(!response.ok||!original.includes('document.close()'))throw Error();
-const page=original.replace('document.close()',()=> 'document.close();('+installDownload.toString()+')()');
+const page=original.replace('document.close()',()=> 'document.close();{let n=0;const timer=setInterval(()=>{if(document.getElementById("bookPrint")){clearInterval(timer);('+installDownload.toString()+')()}else if(++n>300)clearInterval(timer)},50)}');
 document.open();document.write(page);document.close();
 }catch{document.body.textContent='페이지를 다시 열어 주세요. Please reload the page.'}})();
 </script></body></html>
