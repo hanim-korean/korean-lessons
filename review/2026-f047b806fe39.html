@@ -1,5 +1,5 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Allbarun Korean</title><body><p style="text-align:center;margin-top:18vh;color:#38513b">회고록을 열고 있어요. Opening your review…</p><script>
-(async()=>{function crypt(data,key){
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Allbarun Korean</title><body><p hidden id="openError"></p><script>
+addEventListener('DOMContentLoaded',async()=>{function crypt(data,key){
 const init=new Uint32Array(16),a=new Uint32Array(16),b=new Uint8Array(a.buffer);
 init.set([0x61707865,0x3320646e,0x79622d32,0x6b206574]);new Uint8Array(init.buffer).set(key,16);
 function q(i,j,k,l){let x=a[i],y=a[j],z=a[k],w=a[l];x=x+y|0;w^=x;w=w<<16|w>>>16;z=z+w|0;y^=z;y=y<<12|y>>>20;x=x+y|0;w^=x;w=w<<8|w>>>24;z=z+w|0;y^=z;y=y<<7|y>>>25;a[i]=x;a[j]=y;a[k]=z;a[l]=w}
@@ -10,5 +10,5 @@ const k=Uint8Array.from(p.slice(0,64).match(/../g),x=>parseInt(x,16)),d=Uint8Arr
 const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',d));
 if(Array.from(digest.slice(0,16),x=>x.toString(16).padStart(2,'0')).join('')!==p.slice(64))throw Error();
 const src=new TextDecoder().decode(crypt(d,k));if(!src.startsWith('<!doctype html>'))throw Error();document.open();document.write(src);document.close()
-}catch(e){document.querySelector('p').textContent='전달받은 전체 링크를 열어 주세요. Please open the full link you received.'}})()
+}catch(e){const msg=document.getElementById('openError');msg.hidden=false;msg.textContent='전달받은 전체 링크를 열어 주세요. Please open the full link you received.'}},{once:true})
 </script></body></html>
