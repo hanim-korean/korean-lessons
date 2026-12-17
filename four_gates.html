@@ -1,3 +1,5 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>서울 사대문과 방향 어휘</title>
 
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,73 +50,418 @@
 .tip-box { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-left: 3px solid #378ADD; border-radius: var(--border-radius-md); padding: 10px 14px; font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
 .tip-box strong { color: var(--color-text-primary); font-weight: 500; }
 </style>
+<style>
+/* Shared learning surface, extracted from the approved Tiger and Gotgam lesson. */
+.learning-material {
+  --learning-title-size:30px;
+  --learning-section-size:22px;
+  --learning-body-size:16px;
+  --page-heading-size:var(--learning-title-size);
+  --learning-ink: #263c30;
+  --learning-muted: #52634f;
+  --learning-accent: #526c3d;
+  --learning-line: #dfe6db;
+  --learning-control-line: #c5d0bd;
+  --learning-paper: #fdfefd;
+  --learning-sheet: #fff;
+  --learning-tint: #edf3e3;
+  --learning-warm: #f3f7ed;
+  --learning-selected: #e4edcf;
+  --learning-radius: 14px;
+  --learning-radius-control: 8px;
+  --learning-radius-small: 4px;
+  --learning-shadow: 0 3px 8px rgb(38 60 48 / 7%);
+  --learning-font: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --ink: var(--learning-ink);
+  --muted: var(--learning-muted);
+  --line: var(--learning-line);
+  --blue: var(--learning-accent);
+  --pale: var(--learning-tint);
+  --paper: var(--learning-paper);
+  --warm: var(--learning-warm);
+  --radius: var(--learning-radius);
+  margin: 0;
+  color: var(--learning-ink);
+  background: var(--learning-paper);
+  font-family: var(--learning-font);
+  font-size:var(--learning-body-size);
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+}
+.learning-material *, .learning-material *::before, .learning-material *::after { box-sizing: border-box; }
+.learning-material [hidden] { display: none !important; }
+.learning-material :is(button, input, select, textarea) { font-family: inherit; }
+.learning-material :is(button, select, summary) { cursor: pointer; }
+.learning-material :is(button, select, summary, input:not([type=checkbox]):not([type=radio])) { min-height: 44px; }
+.learning-material :is(button, input, select, textarea, summary, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--learning-accent);
+  outline-offset: 3px;
+}
+.learning-material :is(input, textarea) { caret-color: var(--learning-accent); }
+.learning-material :is(input, textarea)::placeholder { color: var(--learning-muted); opacity: 1; }
+.learning-material ::selection { background: var(--learning-selected); color: var(--learning-ink); }
+.learning-material { scrollbar-color: var(--learning-control-line) var(--learning-paper); }
+.learning-material ::-webkit-scrollbar { width: 9px; height: 9px; }
+.learning-material ::-webkit-scrollbar-thumb { background: var(--learning-control-line); border: 2px solid var(--learning-paper); border-radius: 9px; }
+.learning-material a { text-underline-offset: 4px; }
+.learning-material .learning-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto 28px;
+  padding: 0 0 24px;
+  border: 0;
+  border-bottom: 1px solid var(--learning-line);
+  background: transparent;
+  text-align: left;
+}
+.learning-material .learning-heading { flex: 1 1 360px; min-width: 0; }
+.learning-material .learning-heading h1 {
+  margin: 0;
+  color: var(--learning-ink);
+  font-family: var(--learning-font);
+  font-weight: 600;
+  line-height: 1.4;
+  font-size:var(--learning-title-size);
+  letter-spacing: -.025em;
+  white-space: normal;
+  text-wrap: balance;
+}
+.learning-material .learning-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -10px 0 6px;
+  color: var(--learning-muted);
+  font-size: 15px;
+  text-decoration: none;
+}
+.learning-material .learning-back:hover { text-decoration: underline; }
+.learning-material .learning-heading .learning-subtitle {
+  max-width: 70ch;
+  margin: 2px 0 0;
+  color: var(--learning-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.learning-material .learning-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; }
+.learning-material .learning-tools label { display: grid; gap: 6px; color: var(--learning-muted); font-size: 14px; }
+.learning-material .learning-tools select {
+  min-width: 128px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--learning-control-line);
+  border-radius: 6px;
+  background: var(--learning-sheet);
+  color: var(--learning-ink);
+  font-size: 16px;
+}
+.learning-material .learning-body { width: 100%; max-width: 1120px; min-width: 0; margin-inline: auto; }
+.learning-material .learning-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--learning-control-line);
+  border-radius: 6px;
+  background: var(--learning-sheet);
+  color: var(--learning-ink);
+  font: 500 15px/1.5 var(--learning-font);
+  text-decoration: none;
+}
+.learning-material .learning-button:hover { background: var(--learning-tint); border-color: var(--learning-accent); }
+.learning-material .learning-button[aria-pressed=true], .learning-material .learning-button-primary {
+  border-color: var(--learning-accent);
+  background: var(--learning-selected);
+  color: var(--learning-ink);
+}
+.learning-material button:disabled { opacity: .5; cursor: default; }
+body.learning-material { padding: 32px 24px 56px; }
+body.learning-material.learning-embedded { padding: 0 0 24px; min-height: 0; }
+.learning-material .learning-note { margin: 12px 0; color: var(--learning-muted); font-size: 15px; }
+.learning-material .learning-example { border: 1px solid var(--learning-line); border-radius: 12px; padding: 14px 16px; background: var(--learning-warm); }
+.learning-material .learning-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 0 0 28px; }
+.learning-material .learning-steps button {
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--learning-line);
+  border-radius: 8px;
+  background: var(--learning-sheet);
+  color: var(--learning-muted);
+  font-size: 15px;
+  text-align: left;
+}
+.learning-material .learning-steps button[aria-current=step] { border-color: var(--learning-ink); background: var(--learning-ink); color: #fff; }
+/* A compact scene picker retains direct navigation on narrow screens. */
+.learning-material .learning-mobile-scene-picker { display: none; }
+@media (max-width: 720px) {
+  .learning-material .learning-mobile-scene-picker { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--learning-muted); }
+  .learning-material .learning-mobile-scene-picker select { flex: 1; min-width: 0; min-height: 44px; border: 1px solid var(--learning-control-line); border-radius: 6px; padding: 8px 12px; color: var(--learning-ink); background: #fff; font: inherit; }
+  .learning-story :is(#chapters, .chapter-label) { display: none; }
 
-<div class="wrap">
+  body.learning-material { padding: 24px 20px 40px; }
+  body.learning-material.learning-embedded { padding: 0 0 20px; }
+  .learning-material .learning-header { margin-bottom: 24px; padding-bottom: 20px; gap: 16px; }
+  .learning-material .learning-heading { flex-basis: 100%; }
+  .learning-material .learning-tools { width: 100%; }
+  .learning-material .learning-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learning-material *, .learning-material *::before, .learning-material *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+@media print {
+  body.learning-material { padding: 0; background: #fff; }
+  .learning-material .learning-header { margin-bottom: 20px; padding-bottom: 12px; }
+  .learning-material :is(.learning-back, .learning-tools, .learning-steps) { display: none !important; }
+}
+
+/* Five learning formats: shared geometry, selection, and terminal actions. */
+.learning-material .learning-action-row {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+  gap:16px; width:100%; margin-top:28px; padding-top:20px;
+  border-top:1px solid var(--learning-line);
+}
+.learning-material .learning-action-row > :last-child { margin-inline-start:auto; }
+.learning-material .learning-action-row .learning-button { min-width:160px; border-radius:var(--learning-radius-control); }
+.learning-material .learning-action-row .learning-button-primary {
+  background:var(--learning-ink); border-color:var(--learning-ink); color:#fff;
+}
+.learning-material .learning-action-row .learning-button-primary:hover { background:#354a30; }
+.learning-material.learning-story :is(button,select,.btn) { border-radius:var(--learning-radius-control); }
+.learning-material.learning-story :is(.bubble,.resource,.practice,.after,.overview,.note) { border-radius:var(--learning-radius); }
+.learning-material.learning-story :is(.story-scene-image,.scene-img) { border-radius:var(--learning-radius); }
+.learning-material.learning-story .ch-nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; width:100%; }
+.learning-material.learning-story .ch-nav button { width:100%; min-height:48px; }
+.learning-material.learning-story .ch-nav button:last-child { background:var(--learning-ink); border-color:var(--learning-ink); color:#fff; }
+.learning-material.learning-story .scene-button[aria-pressed=true] { border-color:var(--learning-ink); background:var(--learning-ink); color:#fff; font-weight:600; }
+.learning-material.learning-story .scene-button[aria-pressed=true] small { color:inherit; }
+.learning-material.learning-story .after-activities label:has(input:checked) { background:var(--learning-selected); outline:1px solid var(--learning-accent); outline-offset:-1px; border-radius:var(--learning-radius-control); }
+.learning-material.learning-story .after-activities label { padding:10px 12px; }
+.learning-material.learning-story .after .reveal { display:block; margin-inline-start:auto; min-width:160px; }
+.learning-material.learning-grammar :is(.learning-header,.learning-body) { max-width:740px; }
+.learning-material.learning-grammar :is(.box,.note,.photo) { border-radius:var(--learning-radius); }
+.learning-material.learning-grammar :is(.checker input,.opts button,.learning-button) { border-radius:var(--learning-radius-control); }
+.learning-material.learning-grammar .opts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; }
+.learning-material.learning-grammar .opts button { width:100%; min-width:0; }
+.learning-material.learning-grammar .opts button[aria-pressed=true] { box-shadow:inset 0 0 0 1px currentColor; font-weight:600; }
+.learning-material.learning-grammar .tag { border-radius:var(--learning-radius-small); }
+.learning-material.learning-numbers :is(.learning-header,.learning-body) { max-width:640px; }
+.learning-material.learning-numbers :is(.mode-toggle,.cats,.progress-wrap,.card-scene,.nav) { width:100%; max-width:640px; margin-inline:auto; }
+.learning-material.learning-numbers :is(.mode-toggle,.card-face,.card-scene) { border-radius:var(--learning-radius); }
+.learning-material.learning-numbers :is(.mode-btn,.cat-btn,.nav-btn,.flip-btn,.learning-button) { border-radius:var(--learning-radius-control); }
+.learning-material.learning-numbers :is(.mode-btn,.cat-btn)[aria-pressed=true] { background:var(--learning-ink); border-color:var(--learning-ink); color:#fff; box-shadow:inset 0 0 0 1px var(--learning-ink); font-weight:600; }
+.learning-material.learning-numbers .nav { display:grid; grid-template-columns:48px minmax(0,1fr) minmax(0,1fr); align-items:stretch; }
+.learning-material.learning-numbers .nav > button { width:100%; min-width:0; min-height:54px; }
+.learning-material.learning-numbers .nav .nav-next { height:auto; font:inherit; font-size:15px; padding:7px 10px; }
+.learning-material.learning-numbers .card-tag { border-radius:var(--learning-radius-small); }
+.learning-material.learning-pronunciation :is(.learning-header,.learning-body) { max-width:1120px; }
+.learning-material.learning-pronunciation :is(.contrast-card,.why-shell,.test-card,.step,.sequence) { border-radius:var(--learning-radius); }
+.learning-material.learning-pronunciation :is(.feature-board,.ear-box,.pair,.air,.sound-circle,.learning-button) { border-radius:var(--learning-radius-control); }
+@media(max-width:620px) {
+  .learning-material .learning-action-row .learning-button-primary { width:100%; }
+  .learning-material.learning-grammar .opts { grid-template-columns:minmax(0,1fr); }
+  .learning-material.learning-story .ch-nav { gap:10px; }
+  .learning-material.learning-numbers .nav { gap:8px; }
+}
+
+.learning-material.learning-numbers .mode-toggle { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:4px; }
+.learning-material.learning-numbers .mode-btn { width:100%; min-width:0; }
+
+/* Match the visible text and chevron insets while retaining the native select. */
+.learning-material select:not([multiple]):not([size]),
+.learning-material.learning-kpop select:not([multiple]):not([size]) {
+  --learning-select-inset:16px;
+  appearance:none;
+  -webkit-appearance:none;
+  padding-inline-start:var(--learning-select-inset);
+  padding-inline-end:44px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='m1 1.5 5 5 5-5' stroke='%23263c30' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right var(--learning-select-inset) center;
+  background-size:12px 8px;
+}
+@media(forced-colors:active) {
+  .learning-material select:not([multiple]):not([size]),
+  .learning-material.learning-kpop select:not([multiple]):not([size]) {
+    appearance:auto;
+    -webkit-appearance:auto;
+    background-image:none;
+    padding-inline-end:var(--learning-select-inset);
+  }
+}
+
+/* Compact phones retain the same title, section and body hierarchy. */
+@media(max-width:620px) {
+ .learning-material { --learning-title-size:26px; --learning-section-size:20px; }
+}
+
+/* Keep bilingual headings together across public learning materials. */
+.learning-material:is(.learning-grammar,.learning-numbers,.learning-pronunciation,.learning-word-order,.learning-colors,.learning-story,.learning-kpop) .learning-heading h1 { line-height:1.3; }
+.learning-material:is(.learning-grammar,.learning-numbers,.learning-pronunciation,.learning-word-order,.learning-colors,.learning-story,.learning-kpop) .learning-heading .learning-subtitle { margin-top:0; line-height:1.4; }
+.learning-material.learning-grammar h2:has(+ .en) { margin-bottom:0; line-height:1.3; }
+.learning-material.learning-grammar h2 + .en { margin-top:0; line-height:1.4; }
+.learning-material.learning-story .scene-head h2 { margin-bottom:0; line-height:1.3; }
+.learning-material.learning-story .scene-head h2 + p { margin-top:0; line-height:1.4; }
+
+/* Explanatory notes are plain text, without decorative rounded callouts. */
+.learning-material.learning-linking .note,
+.learning-material.learning-grammar .note,
+.learning-material.learning-story .note,
+.learning-material.learning-pronunciation :is(.ear-box,.variation-note,.tutor-note) {
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  padding:0;
+}
+
+/* Unified material title header. Body content and activity widths remain independent. */
+.learning-material.learning-material .learning-header {
+ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:16px 24px;
+ width:100%; margin:0 auto 28px; padding:0 0 24px; border:0; border-bottom:1px solid var(--learning-line,#dfe6db); text-align:left; background:transparent;
+}
+.learning-material.learning-material .learning-header .learning-heading { min-width:0; }
+.learning-material.learning-material .learning-header .learning-back { display:flex; align-items:center; width:fit-content; min-height:44px; margin:0 0 8px; padding:0; font-size:15px; font-weight:400; color:var(--learning-muted,#52634f); }
+.learning-material.learning-material .learning-header h1 { margin:0; padding:0; font:600 30px/1.3 var(--learning-font,Pretendard,sans-serif); letter-spacing:-.025em; color:var(--learning-ink,#263c30); text-align:left; }
+.learning-material.learning-material .learning-header .learning-subtitle { display:block; margin:0; padding:0; font:400 15px/1.4 var(--learning-font,Pretendard,sans-serif); color:var(--learning-muted,#52634f); }
+.learning-material.learning-material .learning-header .learning-tools { display:flex; flex-wrap:wrap; align-items:end; justify-content:flex-end; gap:8px; margin:0; }
+.learning-material.learning-material .learning-header .learning-tools:empty { display:none; }
+.learning-material.learning-material .learning-header .learning-tools :is(button,select,a) { min-height:44px; border-radius:8px; font-size:15px; }
+.learning-material.learning-material .learning-header .learning-tools button { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 14px; border:1px solid var(--learning-control-line,#c5d0bd); background:#fff; color:var(--learning-ink,#263c30); }
+.learning-material.learning-material .learning-header .learning-tools button:hover { background:var(--learning-warm,#f3f7ed); }
+@media(max-width:620px) {
+ .learning-material.learning-material .learning-header { grid-template-columns:minmax(0,1fr); gap:16px; margin-bottom:24px; padding-bottom:20px; }
+ .learning-material.learning-material .learning-header h1 { font-size:26px; }
+ .learning-material.learning-material .learning-header .learning-tools { justify-content:flex-end; width:100%; }
+}
+
+</style>
+<style>
+.learning-material.learning-gates{padding:0;--font-sans:var(--learning-font);--color-text-primary:var(--learning-ink);--color-text-secondary:var(--learning-muted);--color-background-primary:white;--color-border-tertiary:var(--learning-line)}
+.learning-gates .wrap{max-width:960px;margin:auto;padding:32px 20px 48px}
+.learning-gates .learning-heading h1{line-height:1.3}
+.learning-gates .learning-subtitle{margin-top:0;font-size:15px;line-height:1.4}
+.learning-gates .intro{font-size:16px;line-height:1.5;margin:0}
+.learning-gates .intro-en{font-size:15px;line-height:1.4;margin:0 0 24px;color:var(--learning-muted)}
+.learning-gates .gates-grid{gap:16px;margin-bottom:32px}
+.learning-gates .gate-card{padding:20px;border:1px solid var(--learning-line);border-radius:14px;overflow:visible}
+.learning-gates .gate-dir{font-size:14px;letter-spacing:0;margin-bottom:4px}
+.learning-gates h2{font-size:var(--learning-section-size);line-height:1.3;margin:0;font-weight:600}
+.learning-gates .gate-name-nick{font-size:16px;line-height:1.4;margin:0}
+.learning-gates .gate-name-en{font-size:15px;line-height:1.4;margin:0 0 16px}
+.learning-gates .gate-meaning{background:transparent;border:0;border-radius:0;padding:0;font-size:15px;margin-bottom:16px}
+.learning-gates .gate-note{font-size:16px;line-height:1.5;margin:0}
+.learning-gates .gate-note-en{font-size:15px;line-height:1.4;margin:0;color:var(--learning-muted)}
+.learning-gates .gate-badge{font-size:13px;border-radius:4px;margin-top:12px;padding:2px 8px}
+.learning-gates .section-en{font-size:15px;line-height:1.4;margin:0 0 16px;color:var(--learning-muted)}
+.learning-gates .table-scroll{overflow-x:auto;margin-bottom:32px}
+.learning-gates .vocab-table{font-size:16px;min-width:460px}
+.learning-gates .vocab-table :is(th,td){padding:10px 12px;border-bottom:1px solid var(--learning-line);text-align:left}
+.learning-gates .vocab-table th{font-size:14px;font-weight:600;color:var(--learning-muted)}
+.learning-gates .tip-box{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;font-size:16px;line-height:1.5;margin-bottom:32px;color:var(--learning-ink)}
+.learning-gates .q-box{background:transparent;border-radius:0;padding:0;margin-bottom:20px}
+.learning-gates .q-text{font-size:16px;line-height:1.5;margin:0}
+.learning-gates .q-hint{font-size:15px;line-height:1.4;margin:0}
+@media(max-width:620px){.learning-gates .wrap{padding:24px 16px 40px}.learning-gates .gates-grid{grid-template-columns:1fr}.learning-gates .gate-card{padding:16px}}
+
+</style>
+<style>
+/* Unified material title header. Body content and activity widths remain independent. */
+.learning-material.learning-material .learning-header {
+ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:16px 24px;
+ width:100%; margin:0 auto 28px; padding:0 0 24px; border:0; border-bottom:1px solid var(--learning-line,#dfe6db); text-align:left; background:transparent;
+}
+.learning-material.learning-material .learning-header .learning-heading { min-width:0; }
+.learning-material.learning-material .learning-header .learning-back { display:flex; align-items:center; width:fit-content; min-height:44px; margin:0 0 8px; padding:0; font-size:15px; font-weight:400; color:var(--learning-muted,#52634f); }
+.learning-material.learning-material .learning-header h1 { margin:0; padding:0; font:600 30px/1.3 var(--learning-font,Pretendard,sans-serif); letter-spacing:-.025em; color:var(--learning-ink,#263c30); text-align:left; }
+.learning-material.learning-material .learning-header .learning-subtitle { display:block; margin:0; padding:0; font:400 15px/1.4 var(--learning-font,Pretendard,sans-serif); color:var(--learning-muted,#52634f); }
+.learning-material.learning-material .learning-header .learning-tools { display:flex; flex-wrap:wrap; align-items:end; justify-content:flex-end; gap:8px; margin:0; }
+.learning-material.learning-material .learning-header .learning-tools:empty { display:none; }
+.learning-material.learning-material .learning-header .learning-tools :is(button,select,a) { min-height:44px; border-radius:8px; font-size:15px; }
+.learning-material.learning-material .learning-header .learning-tools button { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 14px; border:1px solid var(--learning-control-line,#c5d0bd); background:#fff; color:var(--learning-ink,#263c30); }
+.learning-material.learning-material .learning-header .learning-tools button:hover { background:var(--learning-warm,#f3f7ed); }
+@media(max-width:620px) {
+ .learning-material.learning-material .learning-header { grid-template-columns:minmax(0,1fr); gap:16px; margin-bottom:24px; padding-bottom:20px; }
+ .learning-material.learning-material .learning-header h1 { font-size:26px; }
+ .learning-material.learning-material .learning-header .learning-tools { justify-content:flex-end; width:100%; }
+}
+
+</style>
+</head><body class="learning-material learning-gates">
+
+<main class="wrap">
+<header class="learning-header"><div class="learning-heading"><h1>서울 사대문과 방향 어휘</h1><p class="learning-subtitle" lang="en">Seoul’s Four Great Gates · Directions</p></div></header>
 
   <p class="intro">
     <strong>사대문(四大門)</strong>은 조선시대 한양(지금의 서울)을 둘러싼 성벽에 있던 <strong>4개의 큰 문</strong>이에요.<br>
-    동·서·남·북 방향에 하나씩 있어요.<br><br>
-    The <strong>Four Great Gates (사대문)</strong> were the four main gates of the walled city of Hanyang — the old name for Seoul — built during the Joseon Dynasty.
+    동·서·남·북 방향에 하나씩 있어요.</p><p class="intro-en" lang="en">The <strong>Four Great Gates (사대문)</strong> were the four main gates of the walled city of Hanyang — the old name for Seoul — built during the Joseon Dynasty.
   </p>
 
   <div class="gates-grid">
 
     <div class="gate-card east">
       <p class="gate-dir">동쪽 EAST</p>
-      <p class="gate-name-kr">흥인지문</p>
+      <h2 class="gate-name-kr">흥인지문</h2>
       <p class="gate-name-nick">동대문 (Dongdaemun)</p>
       <p class="gate-name-en">Gate of Rising Benevolence</p>
       <div class="gate-meaning">
         흥 = rise / 인 = <span>benevolence (인자함)</span> / 지 = of / 문 = gate
       </div>
-      <p class="gate-note">현재도 남아 있어요. 지금은 동대문 쇼핑 지구로 유명해요.<br>Still standing today — now famous for the Dongdaemun shopping district.</p>
+      <p class="gate-note">현재도 남아 있어요. 지금은 동대문 쇼핑 지구로 유명해요.</p><p class="gate-note-en" lang="en">Still standing today — now famous for the Dongdaemun shopping district.</p>
       <span class="gate-badge">현존 / Still exists</span>
     </div>
 
     <div class="gate-card south">
       <p class="gate-dir">남쪽 SOUTH</p>
-      <p class="gate-name-kr">숭례문</p>
+      <h2 class="gate-name-kr">숭례문</h2>
       <p class="gate-name-nick">남대문 (Namdaemun)</p>
       <p class="gate-name-en">Gate of崇 Revered Propriety</p>
       <div class="gate-meaning">
         숭 = <span>revere (높이다)</span> / 례 = propriety / 문 = gate
       </div>
-      <p class="gate-note">대한민국 국보 1호예요. 2008년 화재로 소실, 2013년 복원.<br>National Treasure No. 1. Damaged by arson in 2008, restored in 2013.</p>
+      <p class="gate-note">대한민국 국보 1호예요. 2008년 화재로 소실, 2013년 복원.</p><p class="gate-note-en" lang="en">National Treasure No. 1. Damaged by arson in 2008, restored in 2013.</p>
       <span class="gate-badge">국보 1호 / National Treasure #1</span>
     </div>
 
     <div class="gate-card west">
       <p class="gate-dir">서쪽 WEST</p>
-      <p class="gate-name-kr">돈의문</p>
+      <h2 class="gate-name-kr">돈의문</h2>
       <p class="gate-name-nick">서대문 (Seodaemun)</p>
       <p class="gate-name-en">Gate of Gross Benevolence</p>
       <div class="gate-meaning">
         돈 = <span>strengthen (두텁게 하다)</span> / 의 = righteousness / 문 = gate
       </div>
-      <p class="gate-note">1915년 일제강점기에 철거돼서 지금은 없어요. 터만 남아 있어요.<br>Demolished during Japanese colonial rule in 1915. Only the site remains.</p>
+      <p class="gate-note">1915년 일제강점기에 철거돼서 지금은 없어요. 터만 남아 있어요.</p><p class="gate-note-en" lang="en">Demolished during Japanese colonial rule in 1915. Only the site remains.</p>
       <span class="gate-badge" style="background:#f1efe8;color:#5f5e5a;">철거됨 / Demolished</span>
     </div>
 
     <div class="gate-card north">
       <p class="gate-dir">북쪽 NORTH</p>
-      <p class="gate-name-kr">숙정문</p>
+      <h2 class="gate-name-kr">숙정문</h2>
       <p class="gate-name-nick">북대문 (Bukdaemun)</p>
       <p class="gate-name-en">Gate of Solemn Governance</p>
       <div class="gate-meaning">
         숙 = <span>solemn (엄숙하다)</span> / 정 = governance / 문 = gate
       </div>
-      <p class="gate-note">산 위에 있어 실제로는 거의 쓰이지 않았어요. 지금도 북악산에 남아 있어요.<br>Built on a mountain, rarely used. Still stands on Bugaksan today.</p>
+      <p class="gate-note">산 위에 있어 실제로는 거의 쓰이지 않았어요. 지금도 북악산에 남아 있어요.</p><p class="gate-note-en" lang="en">Built on a mountain, rarely used. Still stands on Bugaksan today.</p>
       <span class="gate-badge">현존 / Still exists</span>
     </div>
 
   </div>
 
-  <hr class="divider">
+  
 
   <div style="margin-bottom: 1.5rem;">
-    <span class="tag tag-vocab">단어 / Vocabulary</span>
-    <p class="section-label">방향 + 문 단어</p>
-    <table class="vocab-table">
+    <h2>방향과 문</h2><p class="section-en" lang="en">Vocabulary</p>
+    <div class="table-scroll" role="region" aria-label="방향과 문 어휘" tabindex="0"><table class="vocab-table"><thead><tr><th scope="col">단어</th><th scope="col">Meaning</th><th scope="col">예시</th></tr></thead><tbody>
       <tr><td>동(東)</td><td>east</td><td>동쪽, 동대문</td></tr>
       <tr><td>서(西)</td><td>west</td><td>서쪽, 서대문</td></tr>
       <tr><td>남(南)</td><td>south</td><td>남쪽, 남대문</td></tr>
@@ -123,25 +470,23 @@
       <tr><td>사대문</td><td>four great gates</td><td>사(四) = 4, 대(大) = big/great</td></tr>
       <tr><td>국보</td><td>national treasure</td><td>국 = nation, 보 = treasure</td></tr>
       <tr><td>복원</td><td>restoration</td><td>복원하다 = to restore</td></tr>
-    </table>
+    </tbody></table></div>
   </div>
 
-  <hr class="divider">
+  
 
   <div style="margin-bottom: 1.5rem;">
     <div class="tip-box">
-      <strong>왜 서대문(돈의문)만 없나요?</strong><br>
-      일제강점기(1910–1945)에 일본이 도로를 넓히면서 철거했어요. 지금도 복원을 논의 중이에요.<br><br>
-      <strong>Why is Seodaemun (Donuimun) the only one missing?</strong><br>
-      Japan demolished it during the colonial period to widen the road. There are ongoing discussions about restoring it.
+      <h2>왜 돈의문만 없나요?</h2><p class="section-en" lang="en">Why is Donuimun the only one missing?</p><p>
+      일제강점기(1910–1945)에 일본이 도로를 넓히면서 철거했어요. 지금도 복원을 논의 중이에요.</p><p class="gate-note-en" lang="en">
+      Japan demolished it during the colonial period to widen the road. There are ongoing discussions about restoring it.</p>
     </div>
   </div>
 
-  <hr class="divider">
+  
 
   <div>
-    <span class="tag tag-talk">대화 연습 / Let's talk!</span>
-    <p class="section-label">학생과 이야기해 보세요</p>
+    <h2>대화 연습</h2><p class="section-en" lang="en">Conversation</p>
     <div class="q-box">
       <p class="q-text">Q1. 사대문 중에서 어느 문이 가장 유명하다고 생각해요?</p>
       <p class="q-hint">Which of the four gates do you think is most famous?</p>
@@ -156,4 +501,5 @@
     </div>
   </div>
 
-</div>
+</main>
+</body></html>
