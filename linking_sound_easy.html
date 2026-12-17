@@ -1,124 +1,393 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>연음 · Linking Sounds (간단한 버전)</title>
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연음 쉬운 가이드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Fraunces:ital,opsz,wght@1,9..144,400&display=swap');
-  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
- 
-  :root{
-    --bg:#f8f4ec;
-    --ink:#2b2622;
-    --soft:#6b6258;
-    --line:#e3dccd;
-    --card:#fffdf8;
-    --accent:#2f8f7f;  --accent-bg:#dcefe8;
-    --hi:#ffe7a3;
-    --shadow:#efe7d6;
+/* Shared learning surface, extracted from the approved Tiger and Gotgam lesson. */
+.learning-material {
+  --learning-title-size:30px;
+  --learning-section-size:22px;
+  --learning-body-size:16px;
+  --page-heading-size:var(--learning-title-size);
+  --learning-ink: #263c30;
+  --learning-muted: #52634f;
+  --learning-accent: #526c3d;
+  --learning-line: #dfe6db;
+  --learning-control-line: #c5d0bd;
+  --learning-paper: #fdfefd;
+  --learning-sheet: #fff;
+  --learning-tint: #edf3e3;
+  --learning-warm: #f3f7ed;
+  --learning-selected: #e4edcf;
+  --learning-radius: 14px;
+  --learning-radius-control: 8px;
+  --learning-radius-small: 4px;
+  --learning-shadow: 0 3px 8px rgb(38 60 48 / 7%);
+  --learning-font: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --ink: var(--learning-ink);
+  --muted: var(--learning-muted);
+  --line: var(--learning-line);
+  --blue: var(--learning-accent);
+  --pale: var(--learning-tint);
+  --paper: var(--learning-paper);
+  --warm: var(--learning-warm);
+  --radius: var(--learning-radius);
+  margin: 0;
+  color: var(--learning-ink);
+  background: var(--learning-paper);
+  font-family: var(--learning-font);
+  font-size:var(--learning-body-size);
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+}
+.learning-material *, .learning-material *::before, .learning-material *::after { box-sizing: border-box; }
+.learning-material [hidden] { display: none !important; }
+.learning-material :is(button, input, select, textarea) { font-family: inherit; }
+.learning-material :is(button, select, summary) { cursor: pointer; }
+.learning-material :is(button, select, summary, input:not([type=checkbox]):not([type=radio])) { min-height: 44px; }
+.learning-material :is(button, input, select, textarea, summary, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--learning-accent);
+  outline-offset: 3px;
+}
+.learning-material :is(input, textarea) { caret-color: var(--learning-accent); }
+.learning-material :is(input, textarea)::placeholder { color: var(--learning-muted); opacity: 1; }
+.learning-material ::selection { background: var(--learning-selected); color: var(--learning-ink); }
+.learning-material { scrollbar-color: var(--learning-control-line) var(--learning-paper); }
+.learning-material ::-webkit-scrollbar { width: 9px; height: 9px; }
+.learning-material ::-webkit-scrollbar-thumb { background: var(--learning-control-line); border: 2px solid var(--learning-paper); border-radius: 9px; }
+.learning-material a { text-underline-offset: 4px; }
+.learning-material .learning-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto 28px;
+  padding: 0 0 24px;
+  border: 0;
+  border-bottom: 1px solid var(--learning-line);
+  background: transparent;
+  text-align: left;
+}
+.learning-material .learning-heading { flex: 1 1 360px; min-width: 0; }
+.learning-material .learning-heading h1 {
+  margin: 0;
+  color: var(--learning-ink);
+  font-family: var(--learning-font);
+  font-weight: 600;
+  line-height: 1.4;
+  font-size:var(--learning-title-size);
+  letter-spacing: -.025em;
+  white-space: normal;
+  text-wrap: balance;
+}
+.learning-material .learning-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -10px 0 6px;
+  color: var(--learning-muted);
+  font-size: 15px;
+  text-decoration: none;
+}
+.learning-material .learning-back:hover { text-decoration: underline; }
+.learning-material .learning-heading .learning-subtitle {
+  max-width: 70ch;
+  margin: 2px 0 0;
+  color: var(--learning-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.learning-material .learning-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; }
+.learning-material .learning-tools label { display: grid; gap: 6px; color: var(--learning-muted); font-size: 14px; }
+.learning-material .learning-tools select {
+  min-width: 128px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--learning-control-line);
+  border-radius: 6px;
+  background: var(--learning-sheet);
+  color: var(--learning-ink);
+  font-size: 16px;
+}
+.learning-material .learning-body { width: 100%; max-width: 1120px; min-width: 0; margin-inline: auto; }
+.learning-material .learning-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--learning-control-line);
+  border-radius: 6px;
+  background: var(--learning-sheet);
+  color: var(--learning-ink);
+  font: 500 15px/1.5 var(--learning-font);
+  text-decoration: none;
+}
+.learning-material .learning-button:hover { background: var(--learning-tint); border-color: var(--learning-accent); }
+.learning-material .learning-button[aria-pressed=true], .learning-material .learning-button-primary {
+  border-color: var(--learning-accent);
+  background: var(--learning-selected);
+  color: var(--learning-ink);
+}
+.learning-material button:disabled { opacity: .5; cursor: default; }
+body.learning-material { padding: 32px 24px 56px; }
+body.learning-material.learning-embedded { padding: 0 0 24px; min-height: 0; }
+.learning-material .learning-note { margin: 12px 0; color: var(--learning-muted); font-size: 15px; }
+.learning-material .learning-example { border: 1px solid var(--learning-line); border-radius: 12px; padding: 14px 16px; background: var(--learning-warm); }
+.learning-material .learning-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 0 0 28px; }
+.learning-material .learning-steps button {
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--learning-line);
+  border-radius: 8px;
+  background: var(--learning-sheet);
+  color: var(--learning-muted);
+  font-size: 15px;
+  text-align: left;
+}
+.learning-material .learning-steps button[aria-current=step] { border-color: var(--learning-ink); background: var(--learning-ink); color: #fff; }
+/* A compact scene picker retains direct navigation on narrow screens. */
+.learning-material .learning-mobile-scene-picker { display: none; }
+@media (max-width: 720px) {
+  .learning-material .learning-mobile-scene-picker { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--learning-muted); }
+  .learning-material .learning-mobile-scene-picker select { flex: 1; min-width: 0; min-height: 44px; border: 1px solid var(--learning-control-line); border-radius: 6px; padding: 8px 12px; color: var(--learning-ink); background: #fff; font: inherit; }
+  .learning-story :is(#chapters, .chapter-label) { display: none; }
+
+  body.learning-material { padding: 24px 20px 40px; }
+  body.learning-material.learning-embedded { padding: 0 0 20px; }
+  .learning-material .learning-header { margin-bottom: 24px; padding-bottom: 20px; gap: 16px; }
+  .learning-material .learning-heading { flex-basis: 100%; }
+  .learning-material .learning-tools { width: 100%; }
+  .learning-material .learning-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learning-material *, .learning-material *::before, .learning-material *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+@media print {
+  body.learning-material { padding: 0; background: #fff; }
+  .learning-material .learning-header { margin-bottom: 20px; padding-bottom: 12px; }
+  .learning-material :is(.learning-back, .learning-tools, .learning-steps) { display: none !important; }
+}
+
+/* Five learning formats: shared geometry, selection, and terminal actions. */
+.learning-material .learning-action-row {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+  gap:16px; width:100%; margin-top:28px; padding-top:20px;
+  border-top:1px solid var(--learning-line);
+}
+.learning-material .learning-action-row > :last-child { margin-inline-start:auto; }
+.learning-material .learning-action-row .learning-button { min-width:160px; border-radius:var(--learning-radius-control); }
+.learning-material .learning-action-row .learning-button-primary {
+  background:var(--learning-ink); border-color:var(--learning-ink); color:#fff;
+}
+.learning-material .learning-action-row .learning-button-primary:hover { background:#354a30; }
+.learning-material.learning-story :is(button,select,.btn) { border-radius:var(--learning-radius-control); }
+.learning-material.learning-story :is(.bubble,.resource,.practice,.after,.overview,.note) { border-radius:var(--learning-radius); }
+.learning-material.learning-story :is(.story-scene-image,.scene-img) { border-radius:var(--learning-radius); }
+.learning-material.learning-story .ch-nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; width:100%; }
+.learning-material.learning-story .ch-nav button { width:100%; min-height:48px; }
+.learning-material.learning-story .ch-nav button:last-child { background:var(--learning-ink); border-color:var(--learning-ink); color:#fff; }
+.learning-material.learning-story .scene-button[aria-pressed=true] { border-color:var(--learning-ink); background:var(--learning-ink); color:#fff; font-weight:600; }
+.learning-material.learning-story .scene-button[aria-pressed=true] small { color:inherit; }
+.learning-material.learning-story .after-activities label:has(input:checked) { background:var(--learning-selected); outline:1px solid var(--learning-accent); outline-offset:-1px; border-radius:var(--learning-radius-control); }
+.learning-material.learning-story .after-activities label { padding:10px 12px; }
+.learning-material.learning-story .after .reveal { display:block; margin-inline-start:auto; min-width:160px; }
+.learning-material.learning-grammar :is(.learning-header,.learning-body) { max-width:740px; }
+.learning-material.learning-grammar :is(.box,.note,.photo) { border-radius:var(--learning-radius); }
+.learning-material.learning-grammar :is(.checker input,.opts button,.learning-button) { border-radius:var(--learning-radius-control); }
+.learning-material.learning-grammar .opts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; }
+.learning-material.learning-grammar .opts button { width:100%; min-width:0; }
+.learning-material.learning-grammar .opts button[aria-pressed=true] { box-shadow:inset 0 0 0 1px currentColor; font-weight:600; }
+.learning-material.learning-grammar .tag { border-radius:var(--learning-radius-small); }
+.learning-material.learning-numbers :is(.learning-header,.learning-body) { max-width:640px; }
+.learning-material.learning-numbers :is(.mode-toggle,.cats,.progress-wrap,.card-scene,.nav) { width:100%; max-width:640px; margin-inline:auto; }
+.learning-material.learning-numbers :is(.mode-toggle,.card-face,.card-scene) { border-radius:var(--learning-radius); }
+.learning-material.learning-numbers :is(.mode-btn,.cat-btn,.nav-btn,.flip-btn,.learning-button) { border-radius:var(--learning-radius-control); }
+.learning-material.learning-numbers :is(.mode-btn,.cat-btn)[aria-pressed=true] { background:var(--learning-ink); border-color:var(--learning-ink); color:#fff; box-shadow:inset 0 0 0 1px var(--learning-ink); font-weight:600; }
+.learning-material.learning-numbers .nav { display:grid; grid-template-columns:48px minmax(0,1fr) minmax(0,1fr); align-items:stretch; }
+.learning-material.learning-numbers .nav > button { width:100%; min-width:0; min-height:54px; }
+.learning-material.learning-numbers .nav .nav-next { height:auto; font:inherit; font-size:15px; padding:7px 10px; }
+.learning-material.learning-numbers .card-tag { border-radius:var(--learning-radius-small); }
+.learning-material.learning-pronunciation :is(.learning-header,.learning-body) { max-width:1120px; }
+.learning-material.learning-pronunciation :is(.contrast-card,.why-shell,.test-card,.step,.sequence) { border-radius:var(--learning-radius); }
+.learning-material.learning-pronunciation :is(.feature-board,.ear-box,.pair,.air,.sound-circle,.learning-button) { border-radius:var(--learning-radius-control); }
+@media(max-width:620px) {
+  .learning-material .learning-action-row .learning-button-primary { width:100%; }
+  .learning-material.learning-grammar .opts { grid-template-columns:minmax(0,1fr); }
+  .learning-material.learning-story .ch-nav { gap:10px; }
+  .learning-material.learning-numbers .nav { gap:8px; }
+}
+
+.learning-material.learning-numbers .mode-toggle { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:4px; }
+.learning-material.learning-numbers .mode-btn { width:100%; min-width:0; }
+
+/* Match the visible text and chevron insets while retaining the native select. */
+.learning-material select:not([multiple]):not([size]),
+.learning-material.learning-kpop select:not([multiple]):not([size]) {
+  --learning-select-inset:16px;
+  appearance:none;
+  -webkit-appearance:none;
+  padding-inline-start:var(--learning-select-inset);
+  padding-inline-end:44px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='m1 1.5 5 5 5-5' stroke='%23263c30' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right var(--learning-select-inset) center;
+  background-size:12px 8px;
+}
+@media(forced-colors:active) {
+  .learning-material select:not([multiple]):not([size]),
+  .learning-material.learning-kpop select:not([multiple]):not([size]) {
+    appearance:auto;
+    -webkit-appearance:auto;
+    background-image:none;
+    padding-inline-end:var(--learning-select-inset);
   }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
-    font-size:17px;
-    line-height:1.65;
-    letter-spacing:-0.01em;
-    -webkit-font-smoothing:antialiased;
-    background-image:radial-gradient(var(--line) 0.6px, transparent 0.6px);
-    background-size:22px 22px;
-  }
-  .wrap{max-width:880px;margin:0 auto;padding:0 22px 90px;}
- 
-  .hero{ text-align:center; padding:58px 0 26px; }
-  .hero .kr{ font-family:'Gowun Dodum',sans-serif; font-weight:400; font-size:clamp(40px,8vw,54px); letter-spacing:0; line-height:1.1; }
-  .hero .kr b{ color:var(--accent); }
-  .hero .en{ font-family:'Fraunces',serif; font-style:italic; font-size:clamp(18px,3vw,22px); color:var(--soft); margin-top:8px; letter-spacing:0; }
-  .hero .lead{ max-width:620px; margin:18px auto 0; font-size:18px; color:var(--soft); }
- 
-  /* pronunciation pill */
-  .pron{ background:var(--hi); border-radius:7px; padding:1px 8px; font-weight:600; white-space:nowrap; letter-spacing:0; }
-  .arr{ color:var(--soft); margin:0 6px; }
-  .moved{ color:var(--accent); font-weight:700; }
- 
-  /* THE ONE RULE */
-  .rule{
-    background:var(--card); border:2px solid var(--accent); border-radius:18px;
-    padding:26px 28px; margin:30px 0 36px; box-shadow:6px 6px 0 #d6e8e2; text-align:center;
-  }
-  .rule .tag{ display:inline-block; background:var(--accent); color:#fff; font-size:12.5px; font-weight:700; letter-spacing:.4px; padding:3px 12px; border-radius:20px; margin-bottom:14px; }
-  .rule .big{ font-family:'Gowun Dodum',sans-serif; font-size:clamp(20px,4.4vw,26px); line-height:1.5; }
-  .rule .big b{ color:var(--accent); }
-  .rule .en{ color:var(--soft); font-size:16px; margin-top:12px; }
- 
-  /* analogy */
-  .analogy{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0 0 40px; }
-  .analogy .box{ border-radius:14px; padding:18px 20px; border:1.5px solid var(--line); background:var(--card); }
-  .analogy .box.kor{ background:var(--accent-bg); border-color:var(--accent); }
-  .analogy .lab{ font-family:'Fraunces',serif; font-style:italic; font-size:13px; letter-spacing:.4px; text-transform:uppercase; color:var(--soft); margin-bottom:8px; }
-  .analogy .big{ font-size:21px; line-height:1.6; }
-  .analogy .sub{ font-size:14px; color:var(--soft); margin-top:8px; }
-  @media(max-width:600px){ .analogy{ grid-template-columns:1fr; } }
- 
-  /* 꽃 feature */
-  .feature{ background:linear-gradient(180deg,#fff8ec,#fffdf8); border:2px solid var(--accent); border-radius:18px; padding:24px 26px; margin:0 0 40px; box-shadow:6px 6px 0 #d6e8e2; }
-  .feature .tagq{ display:inline-block; background:var(--accent); color:#fff; font-size:12.5px; font-weight:700; padding:3px 12px; border-radius:20px; margin-bottom:12px; }
-  .feature h2{ font-family:'Gowun Dodum',sans-serif; font-weight:400; font-size:24px; margin-bottom:8px; letter-spacing:0; }
-  .feature p{ margin:8px 0; }
-  .feature .en{ color:var(--soft); font-size:15.5px; }
-  .feature .chain{ font-size:18px; margin:14px 0 6px; }
-  .feature .foot{ font-size:14px; color:var(--soft); border-top:1px dashed var(--line); margin-top:14px; padding-top:12px; }
- 
-  /* examples */
-  .ex-sec{ margin:0 0 14px; }
-  .ex-sec h2{ font-family:'Gowun Dodum',sans-serif; font-weight:400; font-size:22px; margin-bottom:4px; letter-spacing:0; }
-  .ex-sec .en{ color:var(--soft); font-size:15px; margin-bottom:14px; }
-  .grid{ display:flex; flex-wrap:wrap; gap:10px; }
-  .chip{ background:var(--card); border:1.5px solid var(--line); border-radius:12px; padding:11px 15px; font-size:17px; white-space:nowrap; box-shadow:3px 3px 0 var(--shadow); }
-  .note{ margin:14px 0 38px; font-size:15px; color:var(--soft); background:#f4efe4; border-left:3px solid var(--line); border-radius:0 10px 10px 0; padding:12px 16px; }
-  .note b{ color:var(--ink); }
- 
-  /* practice */
-  .practice{ background:var(--card); border:1.5px solid var(--line); border-radius:18px; padding:24px 26px; margin:8px 0 30px; box-shadow:5px 5px 0 var(--shadow); }
-  .practice h2{ font-family:'Gowun Dodum',sans-serif; font-weight:400; font-size:22px; margin-bottom:4px; letter-spacing:0; }
-  .practice .en{ color:var(--soft); font-size:15px; margin-bottom:16px; }
-  details.q{ border:1.5px solid var(--line); border-radius:12px; padding:13px 17px; margin-bottom:11px; background:#fffdf8; }
-  details.q summary{ cursor:pointer; font-size:17px; font-weight:600; list-style:none; }
-  details.q summary::-webkit-details-marker{ display:none; }
-  details.q summary::before{ content:'?'; display:inline-block; width:23px; height:23px; line-height:23px; text-align:center; background:var(--accent); color:#fff; border-radius:50%; font-size:13px; margin-right:10px; }
-  details.q[open] summary::before{ content:'✓'; }
-  details.q .ans{ margin-top:11px; padding-top:11px; border-top:1px dashed var(--line); font-size:16px; }
- 
-  .more{ text-align:center; font-size:15px; color:var(--soft); background:var(--accent-bg); border:1.5px dashed var(--accent); border-radius:14px; padding:16px 20px; margin:0 0 30px; }
-  .more b{ color:var(--accent); }
- 
-  footer{ text-align:center; color:var(--soft); font-size:13.5px; margin-top:26px; letter-spacing:0; }
- 
-  @media(max-width:520px){ body{ font-size:16px; } .wrap{ padding:0 16px 70px; } }
-  @media print{ body{ background:#fff; background-image:none; } .rule,.feature,.chip,.practice{ box-shadow:none; } details.q .ans{ display:block; } }
+}
+
+/* Compact phones retain the same title, section and body hierarchy. */
+@media(max-width:620px) {
+ .learning-material { --learning-title-size:26px; --learning-section-size:20px; }
+}
+
+/* Keep bilingual headings together across public learning materials. */
+.learning-material:is(.learning-grammar,.learning-numbers,.learning-pronunciation,.learning-word-order,.learning-colors,.learning-story,.learning-kpop) .learning-heading h1 { line-height:1.3; }
+.learning-material:is(.learning-grammar,.learning-numbers,.learning-pronunciation,.learning-word-order,.learning-colors,.learning-story,.learning-kpop) .learning-heading .learning-subtitle { margin-top:0; line-height:1.4; }
+.learning-material.learning-grammar h2:has(+ .en) { margin-bottom:0; line-height:1.3; }
+.learning-material.learning-grammar h2 + .en { margin-top:0; line-height:1.4; }
+.learning-material.learning-story .scene-head h2 { margin-bottom:0; line-height:1.3; }
+.learning-material.learning-story .scene-head h2 + p { margin-top:0; line-height:1.4; }
+
+/* Explanatory notes are plain text, without decorative rounded callouts. */
+.learning-material.learning-linking .note,
+.learning-material.learning-grammar .note,
+.learning-material.learning-story .note,
+.learning-material.learning-pronunciation :is(.ear-box,.variation-note,.tutor-note) {
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  padding:0;
+}
+
+/* Unified material title header. Body content and activity widths remain independent. */
+.learning-material.learning-material .learning-header {
+ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:16px 24px;
+ width:100%; margin:0 auto 28px; padding:0 0 24px; border:0; border-bottom:1px solid var(--learning-line,#dfe6db); text-align:left; background:transparent;
+}
+.learning-material.learning-material .learning-header .learning-heading { min-width:0; }
+.learning-material.learning-material .learning-header .learning-back { display:flex; align-items:center; width:fit-content; min-height:44px; margin:0 0 8px; padding:0; font-size:15px; font-weight:400; color:var(--learning-muted,#52634f); }
+.learning-material.learning-material .learning-header h1 { margin:0; padding:0; font:600 30px/1.3 var(--learning-font,Pretendard,sans-serif); letter-spacing:-.025em; color:var(--learning-ink,#263c30); text-align:left; }
+.learning-material.learning-material .learning-header .learning-subtitle { display:block; margin:0; padding:0; font:400 15px/1.4 var(--learning-font,Pretendard,sans-serif); color:var(--learning-muted,#52634f); }
+.learning-material.learning-material .learning-header .learning-tools { display:flex; flex-wrap:wrap; align-items:end; justify-content:flex-end; gap:8px; margin:0; }
+.learning-material.learning-material .learning-header .learning-tools:empty { display:none; }
+.learning-material.learning-material .learning-header .learning-tools :is(button,select,a) { min-height:44px; border-radius:8px; font-size:15px; }
+.learning-material.learning-material .learning-header .learning-tools button { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 14px; border:1px solid var(--learning-control-line,#c5d0bd); background:#fff; color:var(--learning-ink,#263c30); }
+.learning-material.learning-material .learning-header .learning-tools button:hover { background:var(--learning-warm,#f3f7ed); }
+@media(max-width:620px) {
+ .learning-material.learning-material .learning-header { grid-template-columns:minmax(0,1fr); gap:16px; margin-bottom:24px; padding-bottom:20px; }
+ .learning-material.learning-material .learning-header h1 { font-size:26px; }
+ .learning-material.learning-material .learning-header .learning-tools { justify-content:flex-end; width:100%; }
+}
+
+</style>
+<style>
+/* Unified material title header. Body content and activity widths remain independent. */
+.learning-material.learning-material .learning-header {
+ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:16px 24px;
+ width:100%; margin:0 auto 28px; padding:0 0 24px; border:0; border-bottom:1px solid var(--learning-line,#dfe6db); text-align:left; background:transparent;
+}
+.learning-material.learning-material .learning-header .learning-heading { min-width:0; }
+.learning-material.learning-material .learning-header .learning-back { display:flex; align-items:center; width:fit-content; min-height:44px; margin:0 0 8px; padding:0; font-size:15px; font-weight:400; color:var(--learning-muted,#52634f); }
+.learning-material.learning-material .learning-header h1 { margin:0; padding:0; font:600 30px/1.3 var(--learning-font,Pretendard,sans-serif); letter-spacing:-.025em; color:var(--learning-ink,#263c30); text-align:left; }
+.learning-material.learning-material .learning-header .learning-subtitle { display:block; margin:0; padding:0; font:400 15px/1.4 var(--learning-font,Pretendard,sans-serif); color:var(--learning-muted,#52634f); }
+.learning-material.learning-material .learning-header .learning-tools { display:flex; flex-wrap:wrap; align-items:end; justify-content:flex-end; gap:8px; margin:0; }
+.learning-material.learning-material .learning-header .learning-tools:empty { display:none; }
+.learning-material.learning-material .learning-header .learning-tools :is(button,select,a) { min-height:44px; border-radius:8px; font-size:15px; }
+.learning-material.learning-material .learning-header .learning-tools button { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 14px; border:1px solid var(--learning-control-line,#c5d0bd); background:#fff; color:var(--learning-ink,#263c30); }
+.learning-material.learning-material .learning-header .learning-tools button:hover { background:var(--learning-warm,#f3f7ed); }
+@media(max-width:620px) {
+ .learning-material.learning-material .learning-header { grid-template-columns:minmax(0,1fr); gap:16px; margin-bottom:24px; padding-bottom:20px; }
+ .learning-material.learning-material .learning-header h1 { font-size:26px; }
+ .learning-material.learning-material .learning-header .learning-tools { justify-content:flex-end; width:100%; }
+}
+
+</style>
+<style>
+.learning-linking{--soft:var(--learning-muted);--line:var(--learning-line);line-height:1.5}
+.learning-linking :is(p,h2,summary){margin:0}
+.learning-linking .wrap{max-width:960px;margin:auto;padding:32px 20px 48px}
+.learning-linking .versions,.learning-linking :is(.analogy.easy,.compare,.twin,.stamp-row,.grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.versions{margin-bottom:24px}
+.versions a,.chip,.ex,details.q{border:1px solid var(--learning-control-line);border-radius:8px;background:white}
+.versions a,.chip,.ex{display:flex;justify-content:center;align-items:center;gap:8px;text-align:center;min-height:44px;padding:8px;color:inherit;text-decoration:none}
+.versions a[aria-current]{background:var(--learning-selected);border-color:var(--learning-accent);text-decoration:underline;text-underline-offset:4px}
+.versions a:hover,summary:hover{background:var(--learning-tint)}
+section,.wrap>.note{margin:0 0 32px}
+h2{font:600 var(--learning-section-size)/1.3 var(--learning-font)}
+.en,.sub,.en-note,small,.foot,.rule-no,.badge,.branch,.step,.lab,.answer-label{font-size:15px;line-height:1.4;color:var(--soft)}
+.en,.sub,small,.stamp b,.t>b{display:block}
+.rule,.why,.explain,.feature h2+p:not(.en),.feature .en+p,.head+.body,.bonus .en+p{margin-top:12px}
+.box,.t,.stamp{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.box .big,.t>b{font-size:19px;font-weight:600;margin:4px 0}
+.pron,.moved,.rule-no,.lt{color:var(--learning-accent);font-weight:600}
+.pron{white-space:nowrap}
+.arr{color:var(--soft)}
+.chain,.compare,.twin,.grid,.stamp-row,.names,.note,.foot,.extable,.practice .en+details{margin-top:16px}
+.chain .pron{display:inline-block;margin-right:8px}
+.flow{display:grid;grid-template-columns:1.3fr 1fr 2fr auto 1fr;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.start,.out{font-size:18px;font-weight:600}
+.extable{width:100%;border-collapse:collapse}
+.extable tr+tr{border-top:1px solid var(--learning-control-line)}
+.extable tr:not(:last-child) td{padding-bottom:16px}
+@media(min-width:621px){.extable tr+tr td{padding-top:16px}}
+.extable th{width:115px;text-align:left}
+.extable td{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 0}
+.n{padding:10px 0;border-bottom:1px solid var(--line)}
+.lt{display:inline-block;width:36px}
+details.q{margin-top:8px}
+summary{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:8px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:before{content:'+'}
+details[open] summary:before{content:'−'}
+.answer-label{margin-left:auto;white-space:nowrap;font-weight:400}
+.ans{padding:4px 14px 14px}
+@media(max-width:760px){.extable td{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+.learning-linking .wrap{padding:24px 16px 40px}
+.learning-linking :is(.analogy.easy,.compare,.twin,.stamp-row){grid-template-columns:1fr}
+.learning-linking :is(.grid,.versions){gap:8px}
+.extable :is(table,tbody,tr,th){display:block;width:100%}
+.extable th{margin:12px 0 4px}
+.extable small{display:inline;margin-left:6px}
+.flow{grid-template-columns:1fr auto 1fr}
+.branch,.step{grid-column:1/-1}
+.step{grid-row:3}
+.chip,.ex{font-size:15px;gap:4px;padding:8px 2px;flex-wrap:wrap}
+}
+
 </style>
 </head>
-<body>
+<body class="learning-material learning-linking">
 <div class="wrap">
- 
-  <header class="hero">
-    <div class="kr">연음 <b>이어 발음하기</b></div>
-    <div class="en">Linking Sounds</div>
-    <p class="lead">받침이 다음 글자의 모음과 함께 발음돼요.<br>
-    <span style="font-size:16px">When a vowel follows, the 받침 links to it.</span></p>
-  </header>
+<header class="learning-header"><div class="learning-heading"><h1>연음 쉬운 가이드</h1><p class="learning-subtitle" lang="en">Linking Sounds · Basics</p></div></header>
+
+
  
   <!-- THE ONE RULE -->
   <section class="rule">
-    <span class="tag">규칙은 하나 · Just one rule</span>
-    <div class="big">받침 뒤에 <b>모음</b>(이·을·에·아·어…)이 오면,<br>받침이 다음 글자의 모음과 <b>함께 발음돼요.</b></div>
+    
+    <div class="big">받침 뒤에 <b>모음</b>(이·을·에·아·어…)이 오면, 받침이 다음 글자의 모음과 <b>함께 발음돼요.</b></div>
     <p class="en">When a vowel comes right after a 받침, the 받침 joins that vowel and the two are pronounced together.</p>
   </section>
  
   <!-- ANALOGY -->
-  <section class="analogy">
+  <section class="analogy easy">
     <div class="box eng">
       <div class="lab">English</div>
       <div class="big">an apple <span class="arr">→</span> “a&nbsp;<b>NAP</b>&nbsp;ple”</div>
@@ -133,7 +402,7 @@
  
   <!-- 꽃 FEATURE -->
   <section class="feature">
-    <span class="tagq">오늘의 질문 · Today’s question</span>
+    
     <h2>왜 ‘꽃이요’는 [꼬<span class="moved">치</span>요]일까요?</h2>
     <p>‘꽃’은 받침 <b>ㅊ</b>으로 끝나요. 뒤에 <b>이</b>가 오니까, 받침 ㅊ이 ‘이’와 만나서 <b>[치]</b>가 돼요. 그래서 [꼬<span class="moved">치</span>요]가 돼요!</p>
     <p class="en">‘꽃’ ends in ㅊ. Since the vowel 이 follows, ㅊ links with 이 → [치], giving [꼬치요].</p>
@@ -142,7 +411,7 @@
       <span class="pron">꽃을 [꼬<span class="moved">츨</span>]</span>
       <span class="pron">꽃에 [꼬<span class="moved">체</span>]</span>
     </div>
-    <p class="foot">참고 — ‘꽃 안’처럼 <b>단어 두 개</b>가 붙으면 소리가 살짝 달라져요(받침이 ㄷ으로). 그 경우는 〈연음 법칙 — 자세한 버전〉에서 다뤄요.</p>
+    <p class="foot">‘꽃 안’은 [꼬단]으로 읽어요.</p>
   </section>
  
   <!-- EXAMPLES: 조사 -->
@@ -163,6 +432,28 @@
     </div>
   </section>
  
+  <section class="ex-sec" id="palatalization">
+    <h2>‘이’ 앞에서 소리가 바뀔 때 (구개음화)</h2>
+    <p class="en" lang="en">Palatalization</p>
+    <div class="explain">
+      받침 <b>ㄷ</b>이나 <b>ㅌ</b> 뒤에 조사 ‘이’나 접미사 ‘-이’가 붙으면 소리가 바뀌어요.<br>
+      <b>ㄷ</b>은 <b>ㅈ</b>으로, <b>ㅌ</b>은 <b>ㅊ</b>으로 바뀌어 다음 음절의 첫소리가 돼요.
+      <span class="en" lang="en">When you add the particle 이 or the suffix -이, final ㄷ becomes ㅈ and final ㅌ becomes ㅊ. The new sound starts the next syllable.</span>
+    </div>
+    <div class="twin">
+      <div class="t">
+        <b>ㄷ → ㅈ</b>
+        굳이 <span class="arr">→</span> <span class="pron">[구지]</span><br>
+        해돋이 <span class="arr">→</span> <span class="pron">[해도지]</span>
+      </div>
+      <div class="t">
+        <b>ㅌ → ㅊ</b>
+        같이 <span class="arr">→</span> <span class="pron">[가치]</span><br>
+        끝이 <span class="arr">→</span> <span class="pron">[끄치]</span>
+      </div>
+    </div>
+  </section>
+
   <!-- EXAMPLES: 동사 -->
   <section class="ex-sec">
     <h2>동사가 이어질 때 (-아요 · -어요)</h2>
@@ -175,22 +466,22 @@
     </div>
   </section>
   <div class="note"><b>받침이 두 개여도 똑같아요.</b> 읽어요·앉아요·있어요처럼 받침이 두 개(겹받침·쌍받침)인 단어도, 모음이 오면 자연스럽게 이어서 발음돼요.<br>
-  <span style="color:var(--soft)">Even words with two 받침 link the same way when a vowel follows.</span></div>
+  <span>Even words with two 받침 link the same way when a vowel follows.</span></div>
  
   <!-- PRACTICE -->
   <section class="practice">
-    <h2>직접 해보기 · Try it</h2>
-    <p class="en">Tap to reveal the pronunciation.</p>
-    <details class="q"><summary>집이 — 어떻게 읽어요?</summary><div class="ans"><span class="pron">[지비]</span> — 받침 ㅂ이 ‘이’와 함께 발음돼요.</div></details>
-    <details class="q"><summary>책을 — 어떻게 읽어요?</summary><div class="ans"><span class="pron">[채글]</span> — 받침 ㄱ이 ‘을’과 함께 발음돼요.</div></details>
-    <details class="q"><summary>꽃을, 꽃에는?</summary><div class="ans"><span class="pron">[꼬츨]</span> · <span class="pron">[꼬체]</span> — 받침 ㅊ이 그대로 이어져요.</div></details>
-    <details class="q"><summary>먹어요 — 어떻게 읽어요?</summary><div class="ans"><span class="pron">[머거요]</span> — 받침 ㄱ이 ‘어’와 함께 발음돼요.</div></details>
+    <h2>발음 연습</h2><p class="en">Practice</p>
+    <details class="q"><summary>집이<span class="answer-label">정답 Answer</span></summary><div class="ans"><span class="pron">[지비]</span> — 받침 ㅂ이 ‘이’와 함께 발음돼요.</div></details>
+    <details class="q"><summary>책을<span class="answer-label">정답 Answer</span></summary><div class="ans"><span class="pron">[채글]</span> — 받침 ㄱ이 ‘을’과 함께 발음돼요.</div></details>
+    <details class="q"><summary>꽃을 · 꽃에<span class="answer-label">정답 Answer</span></summary><div class="ans"><span class="pron">[꼬츨]</span> · <span class="pron">[꼬체]</span> — 받침 ㅊ이 그대로 이어져요.</div></details>
+    <details class="q"><summary>먹어요<span class="answer-label">정답 Answer</span></summary><div class="ans"><span class="pron">[머거요]</span> — 받침 ㄱ이 ‘어’와 함께 발음돼요.</div></details>
   </section>
  
-  <div class="more">더 알고 싶다면 — 단어와 단어가 붙는 경우, 자모 이름의 예외 같은 내용은 <b>〈연음 법칙 — 자세한 버전〉</b>에서 만나요.</div>
+  
  
-  <footer>한국어 발음 가이드 · 연음(Linking Sounds) · 쉬운 버전</footer>
+  
  
 </div>
 </body>
 </html>
+
