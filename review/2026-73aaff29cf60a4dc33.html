@@ -12,6 +12,6 @@ const p=Uint8Array.from(atob('r3IFGGPRaL1qzmdr1UEaS5BnXASP4JiTV0bSBXVzNDRAE6jStG
 const pdfBytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:p.slice(0,12)},k,p.slice(12))
 const pdf=await new Response(new Blob([pdfBytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
 const updated=html.replace(oldQ,newQ).replace(/function bookPdf[\s\S]*?(?=async function downloadBook)/,()=>pdf)
-document.open();document.write(updated.replace(/<title>[^<]*? · (?=루시의)/,'<title>').replace("a.download='Lucy_2026.pdf'","a.download='Lucy_2026_Framed.pdf'").replaceAll('회고록 PDF 다운로드 · Download PDF','회고록 PDF 다운로드 · A5'));document.close()
+document.open();document.write(updated.replace('</head>','<style>.learning-material textarea:focus{outline:2px solid var(--learning-accent);outline-offset:-2px}</style></head>').replace(/<title>[^<]*? · (?=루시의)/,'<title>').replace("a.download='Lucy_2026.pdf'","a.download='Lucy_2026_Framed.pdf'").replaceAll('회고록 PDF 다운로드 · Download PDF','회고록 PDF 다운로드 · A5'));document.close()
 }catch{document.body.textContent='전체 링크를 다시 열어 주세요. Please reopen the complete link.'}})()
 </script></body></html>
