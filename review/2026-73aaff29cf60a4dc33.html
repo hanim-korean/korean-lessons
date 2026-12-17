@@ -6,6 +6,8 @@ const parts=await Promise.all(Array.from({length:15},async(_,i)=>{const r=await 
 const b=Uint8Array.from(atob(parts.join('')),x=>x.charCodeAt(0))
 const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))
 const html=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
-document.open();document.write(html);document.close()
+const edit=Uint8Array.from(atob('4GIJ1ShhOqTAhzS2HBmZujEFLQpgLnlDsBe8/SXKkpaOW78HRKiFgge/NrTo7fF97bBEyeTelHlxlktFyKC+WPTW+l4T4MjqO+kyXjFET5JfYxM/BO2V1jrOzY5E7uYR6eYdXa8R177nCnayVwOlW2ld3r1cqhgDp2qCnSZo9dIJFEN2Pv4F9pb9MPTBF0CFxoZWcJWaQcUZwmaLGf0GEOltbFBPY4QSjQ2BQ/i/C8gx9o/wWe+arAz4eCPDqbhswtdPvQ4fzjoesrMOSaY3bN2ZeW6kTtJqpgPqCUDlLJJKA5MTEAhf+zM/0Vbo24Wwl2TVb4Vun3rKhmExrwUqtoFjDNDZjUE0/jW0ctpBhCfbdfiownHlQU2QOGVTAQIfPMX5d677wXpFPw=='),x=>x.charCodeAt(0))
+const [oldQ,newQ]=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:edit.slice(0,12)},k,edit.slice(12))))
+document.open();document.write(html.replace(oldQ,newQ));document.close()
 }catch{document.body.textContent='전체 링크를 다시 열어 주세요. Please reopen the complete link.'}})()
 </script></body></html>
