@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연음 법칙 · 자세한 버전</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* Shared learning surface, extracted from the approved Tiger and Gotgam lesson. */
+.learning-material {
+  --learning-title-size:30px;
+  --learning-section-size:22px;
+  --learning-body-size:16px;
+  --page-heading-size:var(--learning-title-size);
+  --learning-ink: #263c30;
+  --learning-muted: #52634f;
+  --learning-accent: #526c3d;
+  --learning-line: #dfe6db;
+  --learning-control-line: #c5d0bd;
+  --learning-paper: #fdfefd;
+  --learning-sheet: #fff;
+  --learning-tint: #edf3e3;
+  --learning-warm: #f3f7ed;
+  --learning-selected: #e4edcf;
+  --learning-radius: 14px;
+  --learning-radius-control: 8px;
+  --learning-radius-small: 4px;
+  --learning-shadow: 0 3px 8px rgb(38 60 48 / 7%);
+  --learning-font: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --ink: var(--learning-ink);
+  --muted: var(--learning-muted);
+  --line: var(--learning-line);
+  --blue: var(--learning-accent);
+  --pale: var(--learning-tint);
+  --paper: var(--learning-paper);
+  --warm: var(--learning-warm);
+  --radius: var(--learning-radius);
+  margin: 0;
+  color: var(--learning-ink);
+  background: var(--learning-paper);
+  font-family: var(--learning-font);
+  font-size:var(--learning-body-size);
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+}
+.learning-material *, .learning-material *::before, .learning-material *::after { box-sizing: border-box; }
+.learning-material [hidden] { display: none !important; }
+.learning-material :is(button, input, select, textarea) { font-family: inherit; }
+.learning-material :is(button, select, summary) { cursor: pointer; }
+.learning-material :is(button, select, summary, input:not([type=checkbox]):not([type=radio])) { min-height: 44px; }
+.learning-material :is(button, input, select, textarea, summary, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--learning-accent);
+  outline-offset: 3px;
+}
+.learning-material :is(input, textarea) { caret-color: var(--learning-accent); }
+.learning-material :is(input, textarea)::placeholder { color: var(--learning-muted); opacity: 1; }
+.learning-material ::selection { background: var(--learning-selected); color: var(--learning-ink); }
+.learning-material { scrollbar-color: var(--learning-control-line) var(--learning-paper); }
+.learning-material ::-webkit-scrollbar { width: 9px; height: 9px; }
+.learning-material ::-webkit-scrollbar-thumb { background: var(--learning-control-line); border: 2px solid var(--learning-paper); border-radius: 9px; }
+.learning-material a { text-underline-offset: 4px; }
+.learning-material .learning-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto 28px;
+  padding: 0 0 24px;
+  border: 0;
+  border-bottom: 1px solid var(--learning-line);
+  background: transparent;
+  text-align: left;
+}
+.learning-material .learning-heading { flex: 1 1 360px; min-width: 0; }
+.learning-material .learning-heading h1 {
+  margin: 0;
+  color: var(--learning-ink);
+  font-family: var(--learning-font);
+  font-weight: 600;
+  line-height: 1.4;
+  font-size:var(--learning-title-size);
+  letter-spacing: -.025em;
+  white-space: normal;
+  text-wrap: balance;
+}
+.learning-material .learning-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -10px 0 6px;
+  color: var(--learning-muted);
+  font-size: 15px;
+  text-decoration: none;
+}
+.learning-material .learning-back:hover { text-decoration: underline; }
+.learning-material .learning-heading .learning-subtitle {
+  max-width: 70ch;
+  margin: 2px 0 0;
+  color: var(--learning-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.learning-material .learning-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; }
+.learning-material .learning-tools label { display: grid; gap: 6px; color: var(--learning-muted); font-size: 14px; }
+.learning-material .learning-tools select {
+  min-width: 128px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--learning-control-line);
+  border-radius: 6px;
+  background: var(--learning-sheet);
+  color: var(--learning-ink);
+  font-size: 16px;
+}
+.learning-material .learning-body { width: 100%; max-width: 1120px; min-width: 0; margin-inline: auto; }
+.learning-material .learning-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--learning-control-line);
+  border-radius: 6px;
+  background: var(--learning-sheet);
+  color: var(--learning-ink);
+  font: 500 15px/1.5 var(--learning-font);
+  text-decoration: none;
+}
+.learning-material .learning-button:hover { background: var(--learning-tint); border-color: var(--learning-accent); }
+.learning-material .learning-button[aria-pressed=true], .learning-material .learning-button-primary {
+  border-color: var(--learning-accent);
+  background: var(--learning-selected);
+  color: var(--learning-ink);
+}
+.learning-material button:disabled { opacity: .5; cursor: default; }
+body.learning-material { padding: 32px 24px 56px; }
+body.learning-material.learning-embedded { padding: 0 0 24px; min-height: 0; }
+.learning-material .learning-note { margin: 12px 0; color: var(--learning-muted); font-size: 15px; }
+.learning-material .learning-example { border: 1px solid var(--learning-line); border-radius: 12px; padding: 14px 16px; background: var(--learning-warm); }
+.learning-material .learning-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 0 0 28px; }
+.learning-material .learning-steps button {
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--learning-line);
+  border-radius: 8px;
+  background: var(--learning-sheet);
+  color: var(--learning-muted);
+  font-size: 15px;
+  text-align: left;
+}
+.learning-material .learning-steps button[aria-current=step] { border-color: var(--learning-ink); background: var(--learning-ink); color: #fff; }
+/* A compact scene picker retains direct navigation on narrow screens. */
+.learning-material .learning-mobile-scene-picker { display: none; }
+@media (max-width: 720px) {
+  .learning-material .learning-mobile-scene-picker { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--learning-muted); }
+  .learning-material .learning-mobile-scene-picker select { flex: 1; min-width: 0; min-height: 44px; border: 1px solid var(--learning-control-line); border-radius: 6px; padding: 8px 12px; color: var(--learning-ink); background: #fff; font: inherit; }
+  .learning-story :is(#chapters, .chapter-label) { display: none; }
+
+  body.learning-material { padding: 24px 20px 40px; }
+  body.learning-material.learning-embedded { padding: 0 0 20px; }
+  .learning-material .learning-header { margin-bottom: 24px; padding-bottom: 20px; gap: 16px; }
+  .learning-material .learning-heading { flex-basis: 100%; }
+  .learning-material .learning-tools { width: 100%; }
+  .learning-material .learning-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learning-material *, .learning-material *::before, .learning-material *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+@media print {
+  body.learning-material { padding: 0; background: #fff; }
+  .learning-material .learning-header { margin-bottom: 20px; padding-bottom: 12px; }
+  .learning-material :is(.learning-back, .learning-tools, .learning-steps) { display: none !important; }
+}
+
+/* Five learning formats: shared geometry, selection, and terminal actions. */
+.learning-material .learning-action-row {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+  gap:16px; width:100%; margin-top:28px; padding-top:20px;
+  border-top:1px solid var(--learning-line);
+}
+.learning-material .learning-action-row > :last-child { margin-inline-start:auto; }
+.learning-material .learning-action-row .learning-button { min-width:160px; border-radius:var(--learning-radius-control); }
+.learning-material .learning-action-row .learning-button-primary {
+  background:var(--learning-ink); border-color:var(--learning-ink); color:#fff;
+}
+.learning-material .learning-action-row .learning-button-primary:hover { background:#354a30; }
+.learning-material.learning-story :is(button,select,.btn) { border-radius:var(--learning-radius-control); }
+.learning-material.learning-story :is(.bubble,.resource,.practice,.after,.overview,.note) { border-radius:var(--learning-radius); }
+.learning-material.learning-story :is(.story-scene-image,.scene-img) { border-radius:var(--learning-radius); }
+.learning-material.learning-story .ch-nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; width:100%; }
+.learning-material.learning-story .ch-nav button { width:100%; min-height:48px; }
+.learning-material.learning-story .ch-nav button:last-child { background:var(--learning-ink); border-color:var(--learning-ink); color:#fff; }
+.learning-material.learning-story .scene-button[aria-pressed=true] { border-color:var(--learning-ink); background:var(--learning-ink); color:#fff; font-weight:600; }
+.learning-material.learning-story .scene-button[aria-pressed=true] small { color:inherit; }
+.learning-material.learning-story .after-activities label:has(input:checked) { background:var(--learning-selected); outline:1px solid var(--learning-accent); outline-offset:-1px; border-radius:var(--learning-radius-control); }
+.learning-material.learning-story .after-activities label { padding:10px 12px; }
+.learning-material.learning-story .after .reveal { display:block; margin-inline-start:auto; min-width:160px; }
+.learning-material.learning-grammar :is(.learning-header,.learning-body) { max-width:740px; }
+.learning-material.learning-grammar :is(.box,.note,.photo) { border-radius:var(--learning-radius); }
+.learning-material.learning-grammar :is(.checker input,.opts button,.learning-button) { border-radius:var(--learning-radius-control); }
+.learning-material.learning-grammar .opts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; }
+.learning-material.learning-grammar .opts button { width:100%; min-width:0; }
+.learning-material.learning-grammar .opts button[aria-pressed=true] { box-shadow:inset 0 0 0 1px currentColor; font-weight:600; }
+.learning-material.learning-grammar .tag { border-radius:var(--learning-radius-small); }
+.learning-material.learning-numbers :is(.learning-header,.learning-body) { max-width:640px; }
+.learning-material.learning-numbers :is(.mode-toggle,.cats,.progress-wrap,.card-scene,.nav) { width:100%; max-width:640px; margin-inline:auto; }
+.learning-material.learning-numbers :is(.mode-toggle,.card-face,.card-scene) { border-radius:var(--learning-radius); }
+.learning-material.learning-numbers :is(.mode-btn,.cat-btn,.nav-btn,.flip-btn,.learning-button) { border-radius:var(--learning-radius-control); }
+.learning-material.learning-numbers :is(.mode-btn,.cat-btn)[aria-pressed=true] { background:var(--learning-ink); border-color:var(--learning-ink); color:#fff; box-shadow:inset 0 0 0 1px var(--learning-ink); font-weight:600; }
+.learning-material.learning-numbers .nav { display:grid; grid-template-columns:48px minmax(0,1fr) minmax(0,1fr); align-items:stretch; }
+.learning-material.learning-numbers .nav > button { width:100%; min-width:0; min-height:54px; }
+.learning-material.learning-numbers .nav .nav-next { height:auto; font:inherit; font-size:15px; padding:7px 10px; }
+.learning-material.learning-numbers .card-tag { border-radius:var(--learning-radius-small); }
+.learning-material.learning-pronunciation :is(.learning-header,.learning-body) { max-width:1120px; }
+.learning-material.learning-pronunciation :is(.contrast-card,.why-shell,.test-card,.step,.sequence) { border-radius:var(--learning-radius); }
+.learning-material.learning-pronunciation :is(.feature-board,.ear-box,.pair,.air,.sound-circle,.learning-button) { border-radius:var(--learning-radius-control); }
+@media(max-width:620px) {
+  .learning-material .learning-action-row .learning-button-primary { width:100%; }
+  .learning-material.learning-grammar .opts { grid-template-columns:minmax(0,1fr); }
+  .learning-material.learning-story .ch-nav { gap:10px; }
+  .learning-material.learning-numbers .nav { gap:8px; }
+}
+
+.learning-material.learning-numbers .mode-toggle { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:4px; }
+.learning-material.learning-numbers .mode-btn { width:100%; min-width:0; }
+
+/* Match the visible text and chevron insets while retaining the native select. */
+.learning-material select:not([multiple]):not([size]),
+.learning-material.learning-kpop select:not([multiple]):not([size]) {
+  --learning-select-inset:16px;
+  appearance:none;
+  -webkit-appearance:none;
+  padding-inline-start:var(--learning-select-inset);
+  padding-inline-end:44px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='m1 1.5 5 5 5-5' stroke='%23263c30' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right var(--learning-select-inset) center;
+  background-size:12px 8px;
+}
+@media(forced-colors:active) {
+  .learning-material select:not([multiple]):not([size]),
+  .learning-material.learning-kpop select:not([multiple]):not([size]) {
+    appearance:auto;
+    -webkit-appearance:auto;
+    background-image:none;
+    padding-inline-end:var(--learning-select-inset);
+  }
+}
+
+/* Compact phones retain the same title, section and body hierarchy. */
+@media(max-width:620px) {
+ .learning-material { --learning-title-size:26px; --learning-section-size:20px; }
+}
+
+/* Keep bilingual headings together across public learning materials. */
+.learning-material:is(.learning-grammar,.learning-numbers,.learning-pronunciation,.learning-word-order,.learning-colors,.learning-story,.learning-kpop) .learning-heading h1 { line-height:1.3; }
+.learning-material:is(.learning-grammar,.learning-numbers,.learning-pronunciation,.learning-word-order,.learning-colors,.learning-story,.learning-kpop) .learning-heading .learning-subtitle { margin-top:0; line-height:1.4; }
+.learning-material.learning-grammar h2:has(+ .en) { margin-bottom:0; line-height:1.3; }
+.learning-material.learning-grammar h2 + .en { margin-top:0; line-height:1.4; }
+.learning-material.learning-story .scene-head h2 { margin-bottom:0; line-height:1.3; }
+.learning-material.learning-story .scene-head h2 + p { margin-top:0; line-height:1.4; }
+
+/* Explanatory notes are plain text, without decorative rounded callouts. */
+.learning-material.learning-linking .note,
+.learning-material.learning-grammar .note,
+.learning-material.learning-story .note,
+.learning-material.learning-pronunciation :is(.ear-box,.variation-note,.tutor-note) {
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  padding:0;
+}
+
+/* Unified material title header. Body content and activity widths remain independent. */
+.learning-material.learning-material .learning-header {
+ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:16px 24px;
+ width:100%; margin:0 auto 28px; padding:0 0 24px; border:0; border-bottom:1px solid var(--learning-line,#dfe6db); text-align:left; background:transparent;
+}
+.learning-material.learning-material .learning-header .learning-heading { min-width:0; }
+.learning-material.learning-material .learning-header .learning-back { display:flex; align-items:center; width:fit-content; min-height:44px; margin:0 0 8px; padding:0; font-size:15px; font-weight:400; color:var(--learning-muted,#52634f); }
+.learning-material.learning-material .learning-header h1 { margin:0; padding:0; font:600 30px/1.3 var(--learning-font,Pretendard,sans-serif); letter-spacing:-.025em; color:var(--learning-ink,#263c30); text-align:left; }
+.learning-material.learning-material .learning-header .learning-subtitle { display:block; margin:0; padding:0; font:400 15px/1.4 var(--learning-font,Pretendard,sans-serif); color:var(--learning-muted,#52634f); }
+.learning-material.learning-material .learning-header .learning-tools { display:flex; flex-wrap:wrap; align-items:end; justify-content:flex-end; gap:8px; margin:0; }
+.learning-material.learning-material .learning-header .learning-tools:empty { display:none; }
+.learning-material.learning-material .learning-header .learning-tools :is(button,select,a) { min-height:44px; border-radius:8px; font-size:15px; }
+.learning-material.learning-material .learning-header .learning-tools button { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 14px; border:1px solid var(--learning-control-line,#c5d0bd); background:#fff; color:var(--learning-ink,#263c30); }
+.learning-material.learning-material .learning-header .learning-tools button:hover { background:var(--learning-warm,#f3f7ed); }
+@media(max-width:620px) {
+ .learning-material.learning-material .learning-header { grid-template-columns:minmax(0,1fr); gap:16px; margin-bottom:24px; padding-bottom:20px; }
+ .learning-material.learning-material .learning-header h1 { font-size:26px; }
+ .learning-material.learning-material .learning-header .learning-tools { justify-content:flex-end; width:100%; }
+}
+
+</style>
+<style>
+/* Unified material title header. Body content and activity widths remain independent. */
+.learning-material.learning-material .learning-header {
+ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:16px 24px;
+ width:100%; margin:0 auto 28px; padding:0 0 24px; border:0; border-bottom:1px solid var(--learning-line,#dfe6db); text-align:left; background:transparent;
+}
+.learning-material.learning-material .learning-header .learning-heading { min-width:0; }
+.learning-material.learning-material .learning-header .learning-back { display:flex; align-items:center; width:fit-content; min-height:44px; margin:0 0 8px; padding:0; font-size:15px; font-weight:400; color:var(--learning-muted,#52634f); }
+.learning-material.learning-material .learning-header h1 { margin:0; padding:0; font:600 30px/1.3 var(--learning-font,Pretendard,sans-serif); letter-spacing:-.025em; color:var(--learning-ink,#263c30); text-align:left; }
+.learning-material.learning-material .learning-header .learning-subtitle { display:block; margin:0; padding:0; font:400 15px/1.4 var(--learning-font,Pretendard,sans-serif); color:var(--learning-muted,#52634f); }
+.learning-material.learning-material .learning-header .learning-tools { display:flex; flex-wrap:wrap; align-items:end; justify-content:flex-end; gap:8px; margin:0; }
+.learning-material.learning-material .learning-header .learning-tools:empty { display:none; }
+.learning-material.learning-material .learning-header .learning-tools :is(button,select,a) { min-height:44px; border-radius:8px; font-size:15px; }
+.learning-material.learning-material .learning-header .learning-tools button { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 14px; border:1px solid var(--learning-control-line,#c5d0bd); background:#fff; color:var(--learning-ink,#263c30); }
+.learning-material.learning-material .learning-header .learning-tools button:hover { background:var(--learning-warm,#f3f7ed); }
+@media(max-width:620px) {
+ .learning-material.learning-material .learning-header { grid-template-columns:minmax(0,1fr); gap:16px; margin-bottom:24px; padding-bottom:20px; }
+ .learning-material.learning-material .learning-header h1 { font-size:26px; }
+ .learning-material.learning-material .learning-header .learning-tools { justify-content:flex-end; width:100%; }
+}
+
+</style>
+<style>
+.learning-linking{--soft:var(--learning-muted);--line:var(--learning-line);line-height:1.5}
+.learning-linking :is(p,h2,summary){margin:0}
+.learning-linking .wrap{max-width:960px;margin:auto;padding:32px 20px 48px}
+.learning-linking .versions,.learning-linking :is(.analogy.easy,.compare,.twin,.stamp-row,.grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.versions{margin-bottom:24px}
+.versions a,.chip,.ex,details.q{border:1px solid var(--learning-control-line);border-radius:8px;background:white}
+.versions a,.chip,.ex{display:flex;justify-content:center;align-items:center;gap:8px;text-align:center;min-height:44px;padding:8px;color:inherit;text-decoration:none}
+.versions a[aria-current]{background:var(--learning-selected);border-color:var(--learning-accent);text-decoration:underline;text-underline-offset:4px}
+.versions a:hover,summary:hover{background:var(--learning-tint)}
+section,.wrap>.note{margin:0 0 32px}
+h2{font:600 var(--learning-section-size)/1.3 var(--learning-font)}
+.en,.sub,.en-note,small,.foot,.rule-no,.badge,.branch,.step,.lab,.answer-label{font-size:15px;line-height:1.4;color:var(--soft)}
+.en,.sub,small,.stamp b,.t>b{display:block}
+.rule,.why,.explain,.feature h2+p:not(.en),.feature .en+p,.head+.body,.bonus .en+p{margin-top:12px}
+.box,.t,.stamp{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.box .big,.t>b{font-size:19px;font-weight:600;margin:4px 0}
+.pron,.moved,.rule-no,.lt{color:var(--learning-accent);font-weight:600}
+.pron{white-space:nowrap}
+.arr{color:var(--soft)}
+.chain,.compare,.twin,.grid,.stamp-row,.names,.note,.foot,.extable,.practice .en+details{margin-top:16px}
+.chain .pron{display:inline-block;margin-right:8px}
+.flow{display:grid;grid-template-columns:1.3fr 1fr 2fr auto 1fr;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.start,.out{font-size:18px;font-weight:600}
+.extable{width:100%;border-collapse:collapse}
+.extable tr+tr{border-top:1px solid var(--learning-control-line)}
+.extable tr:not(:last-child) td{padding-bottom:16px}
+@media(min-width:621px){.extable tr+tr td{padding-top:16px}}
+.extable th{width:115px;text-align:left}
+.extable td{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 0}
+.n{padding:10px 0;border-bottom:1px solid var(--line)}
+.lt{display:inline-block;width:36px}
+details.q{margin-top:8px}
+summary{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:8px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:before{content:'+'}
+details[open] summary:before{content:'−'}
+.answer-label{margin-left:auto;white-space:nowrap;font-weight:400}
+.ans{padding:4px 14px 14px}
+@media(max-width:760px){.extable td{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+.learning-linking .wrap{padding:24px 16px 40px}
+.learning-linking :is(.analogy.easy,.compare,.twin,.stamp-row){grid-template-columns:1fr}
+.learning-linking :is(.grid,.versions){gap:8px}
+.extable :is(table,tbody,tr,th){display:block;width:100%}
+.extable th{margin:12px 0 4px}
+.extable small{display:inline;margin-left:6px}
+.flow{grid-template-columns:1fr auto 1fr}
+.branch,.step{grid-column:1/-1}
+.step{grid-row:3}
+.chip,.ex{font-size:15px;gap:4px;padding:8px 2px;flex-wrap:wrap}
+}
+
+</style>
+</head>
+<body class="learning-material learning-linking">
+<div class="wrap">
+<header class="learning-header"><div class="learning-heading"><h1>연음 법칙 · 자세한 버전</h1><p class="learning-subtitle" lang="en">Linking Sounds · In Depth</p></div></header>
+<nav class="versions" aria-label="연음 자료"><a href="linking_sound_easy.html">쉬운 가이드</a><a href="linking_sound_advanced.html" aria-current="page">자세한 버전</a></nav>
+
+
+  <!-- WHY -->
+  <section class="why">
+    <p><b>한글은 ‘소리글자(표음 문자)’예요</b> — 글자가 곧 소리죠. 그런데 말할 때는 발음을 더 쉽고 매끄럽게 하려고 소리가 이어지거나 바뀌어요. 아래 규칙들은 모두 그 ‘자연스러운 조정’이에요.</p>
+    <p class="en">Hangul is a phonetic script — each letter is a sound. But in speech, sounds link and shift to make pronunciation smoother. The rules below are all part of that natural adjustment.</p>
+    
+  </section>
+
+  <!-- ANALOGY -->
+  <section class="analogy">
+    <h2>영어와 한국어의 연음</h2>
+    
+    <div class="compare">
+      <div class="box eng">
+        <div class="lab">English</div>
+        <div class="big">an apple <span class="arr">→</span> 우리는 “<b>a&nbsp;NAP&nbsp;ple</b>”처럼 발음해요</div>
+        <p>The <b>n</b> of “an” jumps onto “apple.”</p>
+      </div>
+      <div class="box kor">
+        <div class="lab">Korean</div>
+        <div class="big">꽃이 <span class="arr">→</span> <span class="pron">[꼬<span class="moved">치</span>]</span></div>
+        <p>받침 ㅊ이 다음 칸 ‘이’로 넘어가요.<br>The 받침 ㅊ jumps onto the next syllable.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 꽃 FEATURE -->
+  <section class="feature">
+    <h2>왜 ‘꽃이요’는 [꼬<span class="moved">치</span>요]일까요?</h2>
+    <p class="en">Why is 꽃이요 pronounced <span class="pron">[꼬치요]</span>?</p>
+    <p>‘꽃’의 받침은 <b>ㅊ</b>이에요. ‘이요’가 붙으면 <b>ㅊ</b>이 다음 모음 <b>ㅣ</b>와 만나 [<span class="moved">치</span>]로 소리 나요.</p>
+    <p class="en">When you add 이요 to 꽃 (flower), the final <b>ㅊ</b> links to the vowel <b>ㅣ</b> to make [치].</p>
+    <div class="twin">
+      <div class="t yes">
+        <b>꽃 + 이요</b>
+        꽃이요 <span class="arr">→</span> <span class="pron">[꼬<span class="moved">치</span>요]</span><br>
+        <span>ㅊ이 그대로 넘어가요.<br>ㅊ keeps its sound before 이요.</span>
+      </div>
+      <div class="t no">
+        <b>꽃 + 안 + 에</b>
+        꽃 안에 <span class="arr">→</span> <span class="pron">[꼬<span class="moved">다</span>네]</span><br>
+        <span>‘안’ 앞에서는 ㅊ이 먼저 ㄷ으로 바뀌어요.<br>Before the word 안 (inside), ㅊ first changes to ㄷ.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASTER 꽃 -->
+  <section class="master">
+    <h2>‘꽃’의 네 가지 발음</h2>
+    <p class="en">One word, four outcomes — depending on what follows.</p>
+
+    <div class="flow">
+      <span class="branch v">+ 모음 vowel</span>
+      <span class="start">꽃이</span>
+      <span class="step">연음 liaison</span><span class="arr">→</span>
+      <span class="out"><span class="pron">[꼬<span class="moved">치</span>]</span></span>
+    </div>
+    <div class="flow">
+      <span class="branch v">+ 모음 (실질)</span>
+      <span class="start">꽃 안</span>
+      <span class="step">끝소리규칙 + 연음</span><span class="arr">→</span>
+      <span class="out"><span class="pron">[꼬<span class="moved">단</span>]</span></span>
+    </div>
+    <div class="flow">
+      <span class="branch c">+ 자음 consonant</span>
+      <span class="start">꽃대</span>
+      <span class="step">끝소리규칙 + 된소리되기</span><span class="arr">→</span>
+      <span class="out"><span class="pron">[꼳<span class="moved">때</span>]</span></span>
+    </div>
+    <div class="flow">
+      <span class="branch c">+ 자음 consonant</span>
+      <span class="start">꽃물</span>
+      <span class="step">끝소리규칙 + 비음동화</span><span class="arr">→</span>
+      <span class="out"><span class="pron">[꼰<span class="moved">물</span>]</span></span>
+    </div>
+    <div class="note">연음 법칙은 이 중에서 <b>받침 뒤에 ‘모음’이 올 때</b>의 이야기예요. 받침이 그대로(또는 대표음으로 바뀌어) 다음 음절로 옮겨 발음돼요.<br>
+    <span>Liaison is specifically about the cases where a <b>vowel</b> follows the 받침.</span></div>
+  </section>
+
+  <!-- RULE 1 -->
+  <section class="card r1">
+    <div class="head">
+      <div class="rule-no">Rule 1</div>
+      <h2>홑받침·쌍받침 → 원래 소리 그대로</h2>
+      <div class="sub">single / double 받침 + grammatical morpheme</div>
+    </div>
+    <div class="body">
+      <div class="explain">
+        받침(홑받침·쌍받침)이 <b>모음으로 시작하는 형식 형태소</b>(조사·어미·접미사)를 만나면, <b>보통 원래 소리</b>가 그대로 뒤 음절 첫소리로 옮겨가요.
+        <span class="en">A single or double 받침 usually keeps its <b>original</b> sound and moves it to the next syllable when it meets a vowel-initial grammatical morpheme (particle, ending, suffix).</span>
+      </div>
+      <table class="extable">
+        <tr>
+          <th><span class="cat">조사<small>particles</small></span></th>
+          <td>
+            <span class="ex">옷이 <span class="arr">→</span> <span class="pron">[오시]</span></span>
+            <span class="ex">꽃이 <span class="arr">→</span> <span class="pron">[꼬치]</span></span>
+            <span class="ex">꽃을 <span class="arr">→</span> <span class="pron">[꼬츨]</span></span>
+            <span class="ex">밭에 <span class="arr">→</span> <span class="pron">[바테]</span></span>
+            <span class="ex">앞으로 <span class="arr">→</span> <span class="pron">[아프로]</span></span>
+            <span class="ex">무릎에 <span class="arr">→</span> <span class="pron">[무르페]</span></span>
+          </td>
+        </tr>
+        <tr>
+          <th><span class="cat">어미<small>endings</small></span></th>
+          <td>
+            <span class="ex">깎아 <span class="arr">→</span> <span class="pron">[까까]</span></span>
+            <span class="ex">꺾어 <span class="arr">→</span> <span class="pron">[꺼꺼]</span></span>
+            <span class="ex">꽂아 <span class="arr">→</span> <span class="pron">[꼬자]</span></span>
+            <span class="ex">있어 <span class="arr">→</span> <span class="pron">[이써]</span></span>
+            <span class="ex">같은 <span class="arr">→</span> <span class="pron">[가튼]</span></span>
+            <span class="ex">짚으면 <span class="arr">→</span> <span class="pron">[지프면]</span></span>
+          </td>
+        </tr>
+        <tr>
+          <th><span class="cat">접미사<small>suffixes</small></span></th>
+          <td>
+            <span class="ex">먹이 <span class="arr">→</span> <span class="pron">[머기]</span></span>
+            <span class="ex">걸음 <span class="arr">→</span> <span class="pron">[거름]</span></span>
+            <span class="ex">틈틈이 <span class="arr">→</span> <span class="pron">[틈트미]</span></span>
+          </td>
+        </tr>
+      </table>
+      <div class="note">‘<b>꽃이 [꼬치]</b>’와 ‘<b>꽃이요 [꼬치요]</b>’는 모두 ㅊ이 다음 모음 ㅣ와 만나요.<br>
+      <span>In both 꽃이 [꼬치] and 꽃이요 [꼬치요], ㅊ links to the following vowel ㅣ.</span></div>
+      <div id="palatalization" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--learning-control-line)">
+        <h3 style="margin:0;font-size:1.125rem">구개음화</h3>
+        <p class="en" lang="en">Palatalization</p>
+        <div class="explain">
+          받침 <b>ㄷ</b>이나 <b>ㅌ</b> 뒤에 조사 ‘이’나 접미사 ‘-이’가 붙으면 소리가 바뀌어요.
+          <span class="en" lang="en">Before the particle 이 or the suffix -이, final ㄷ changes to ㅈ and final ㅌ changes to ㅊ.</span>
+        </div>
+        <div class="twin">
+          <div class="t">
+            <b>ㄷ → ㅈ</b>
+            굳이 <span class="arr">→</span> <span class="pron">[구지]</span><br>
+            해돋이 <span class="arr">→</span> <span class="pron">[해도지]</span>
+          </div>
+          <div class="t">
+            <b>ㅌ → ㅊ</b>
+            같이 <span class="arr">→</span> <span class="pron">[가치]</span><br>
+            끝이 <span class="arr">→</span> <span class="pron">[끄치]</span>
+          </div>
+        </div>
+        <div class="note">‘꽃이’ <span class="pron">[꼬치]</span>는 원래 받침이 ㅊ이에요. ‘끝이’ <span class="pron">[끄치]</span>는 받침 ㅌ이 ㅊ으로 바뀌어요.
+          <span class="en" lang="en">Both end in [치]. 꽃이 keeps the original ㅊ, while the ㅌ in 끝이 changes to ㅊ.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULE 2 -->
+  <section class="card r2">
+    <div class="head">
+      <div class="rule-no">Rule 2</div>
+      <h2>겹받침 → 뒤엣것만 넘어가요</h2>
+      <div class="sub">compound 받침 + grammatical morpheme</div>
+    </div>
+    <div class="body">
+      <div class="explain">
+        겹받침(서로 다른 두 자음)이 모음으로 시작하는 형식 형태소를 만나면, <b>앞 자음은 남고 뒤 자음만</b> 다음 음절로 옮겨가요. 단, <b>ㅅ은 된소리 [ㅆ]</b>으로 발음해요.
+        <span class="en">With a compound 받침, the <b>front</b> consonant stays and only the <b>back</b> one moves over. Note: a moved ㅅ becomes a tense [ㅆ].</span>
+      </div>
+      <table class="extable">
+        <tr>
+          <th><span class="cat">조사<small>particles</small></span></th>
+          <td>
+            <span class="ex">넋이 <span class="arr">→</span> <span class="pron">[넉씨]</span></span>
+            <span class="ex">닭을 <span class="arr">→</span> <span class="pron">[달글]</span></span>
+            <span class="ex">값을 <span class="arr">→</span> <span class="pron">[갑쓸]</span></span>
+            <span class="ex">여덟을 <span class="arr">→</span> <span class="pron">[여덜블]</span></span>
+            <span class="ex">외곬으로 <span class="arr">→</span> <span class="pron">[외골쓰로]</span></span>
+          </td>
+        </tr>
+        <tr>
+          <th><span class="cat">어미<small>endings</small></span></th>
+          <td>
+            <span class="ex">앉아 <span class="arr">→</span> <span class="pron">[안자]</span></span>
+            <span class="ex">젊어 <span class="arr">→</span> <span class="pron">[절머]</span></span>
+            <span class="ex">핥아 <span class="arr">→</span> <span class="pron">[할타]</span></span>
+            <span class="ex">읊어 <span class="arr">→</span> <span class="pron">[을퍼]</span></span>
+            <span class="ex">읽어 <span class="arr">→</span> <span class="pron">[일거]</span></span>
+            <span class="ex">옮은 <span class="arr">→</span> <span class="pron">[올믄]</span></span>
+          </td>
+        </tr>
+      </table>
+      <div class="note"><b>비교해 보세요 — 젊어 vs 젊다</b><br>
+      젊<b>어</b> (모음 어미) → 연음 → <span class="pron">[절머]</span><br>
+      젊<b>다</b> (자음 어미) → 끝소리규칙 [점다] → 된소리되기 → <span class="pron">[점따]</span><br>
+      <span>A vowel ending triggers liaison; a consonant ending does not.</span></div>
+    </div>
+  </section>
+
+  <!-- RULE 3 -->
+  <section class="card r3" id="rule3">
+    <div class="head">
+      <div class="rule-no">Rule 3 · 절음 법칙</div>
+      <h2>실질 형태소 → 대표음으로 바꿔서</h2>
+      <div class="sub">real (lexical) word + vowel</div>
+    </div>
+    <div class="body">
+      <div class="explain">
+        받침 뒤에 <b>ㅏ·ㅓ·ㅗ·ㅜ·ㅟ</b>로 시작하는 <b>실질 형태소</b>(구체적인 뜻을 가진 단어)가 오면, 먼저 <b>대표음으로 바뀐 뒤</b> 다음 음절로 옮겨가요. 소리가 한 번 끊겼다 가서 <b>‘절음 법칙’</b>이라고도 해요.
+        <span class="en">When a <b>real word</b> (with concrete meaning) starting with a vowel follows, the 받침 first changes to its <b>representative sound</b>, then moves. Because the sound “breaks” first, this is called 절음 법칙.</span>
+      </div>
+      <table class="extable">
+        <tr>
+          <th><span class="cat">홑·쌍받침<small>single/double</small></span></th>
+          <td>
+            <span class="ex">밭 아래 <span class="arr">→</span> <span class="pron">[바다래]</span></span>
+            <span class="ex">옷 안 <span class="arr">→</span> <span class="pron">[오단]</span></span>
+            <span class="ex">맛없다 <span class="arr">→</span> <span class="pron">[마덥따]</span></span>
+            <span class="ex">겉옷 <span class="arr">→</span> <span class="pron">[거돋]</span></span>
+            <span class="ex">헛웃음 <span class="arr">→</span> <span class="pron">[허두슴]</span></span>
+          </td>
+        </tr>
+        <tr>
+          <th><span class="cat">겹받침<small>compound</small></span></th>
+          <td>
+            <span class="ex">넋 없다 <span class="arr">→</span> <span class="pron">[너겁따]</span></span>
+            <span class="ex">값어치 <span class="arr">→</span> <span class="pron">[가버치]</span></span>
+            <span class="ex">값있는 <span class="arr">→</span> <span class="pron">[가빈는]</span></span>
+          </td>
+        </tr>
+      </table>
+      <div class="note"><b>같은 ‘옷’, 다른 소리</b> — 옷<b>이</b>(조사) → <span class="pron">[오시]</span> · 옷 <b>안</b>(단어) → <span class="pron">[오단]</span><br>
+      <span>Same 옷, two sounds: a particle keeps ㅅ, a real word switches to ㄷ.</span></div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section class="summary">
+    <h2>연음 규칙 요약</h2>
+    <div class="stamp-row">
+      <div class="stamp form">
+        <span class="badge">형식이면</span>
+        <span class="txt"><b>보통 그대로 연음</b><span class="en">Grammatical morpheme → usually keep the original sound (Rules 1 &amp; 2)</span><span class="en">구개음화 · 굳이 [구지], 같이 [가치]</span></span>
+      </div>
+      <div class="stamp real">
+        <span class="badge">실질이면</span>
+        <span class="txt"><b>대표음으로 연음</b><span class="en">Real word → change to the representative sound, then move (Rule 3)</span></span>
+      </div>
+    </div>
+    <p>
+    형태소 = 실질 형태소(뜻 있는 단어) + 형식 형태소(조사·어미·접미사).<br>
+    A morpheme is either lexical (real meaning) or grammatical (particle / ending / suffix).</p>
+  </section>
+
+  <!-- BONUS letter names -->
+  <section class="bonus">
+    <h2>한글 자모 이름의 예외</h2>
+    <p class="en">A special exception: the names of the Korean letters (표준발음법 제16항).</p>
+    <p>자모 이름은 보통 받침소리를 그대로 연음해요. 그런데 <b>ㄷ·ㅈ·ㅊ·ㅌ·ㅎ</b>는 조사 ‘이·을·에’를 만나면 받침소리가 <b>[ㅅ]</b>으로 바뀌어 연음돼요. (정식으로 굳어진 발음이에요.)</p>
+    <div class="names">
+      <div class="n"><span class="lt">ㄷ</span>디귿이 <span class="pron">[디그시]</span> · 디귿을 <span class="pron">[디그슬]</span> · 디귿에 <span class="pron">[디그세]</span></div>
+      <div class="n"><span class="lt">ㅈ</span>지읒이 <span class="pron">[지으시]</span> · 지읒을 <span class="pron">[지으슬]</span> · 지읒에 <span class="pron">[지으세]</span></div>
+      <div class="n"><span class="lt">ㅊ</span>치읓이 <span class="pron">[치으시]</span> · 치읓을 <span class="pron">[치으슬]</span> · 치읓에 <span class="pron">[치으세]</span></div>
+      <div class="n"><span class="lt">ㅌ</span>티읕이 <span class="pron">[티으시]</span> · 티읕을 <span class="pron">[티으슬]</span> · 티읕에 <span class="pron">[티으세]</span></div>
+      <div class="n"><span class="lt">ㅎ</span>히읗이 <span class="pron">[히으시]</span> · 히읗을 <span class="pron">[히으슬]</span> · 히읗에 <span class="pron">[히으세]</span></div>
+    </div>
+    <div class="note"><b>주의 — ㅋ과 ㅍ은 [ㅅ]이 아니에요!</b> 이 두 글자만 본래 소리로 연음돼요.<br>
+      <span class="pron">키읔이 [키으기]</span> · <span class="pron">키읔을 [키으글]</span> · <span class="pron">키읔에 [키으게]</span> &nbsp;(ㅋ → ㄱ)<br>
+      <span class="pron">피읖이 [피으비]</span> · <span class="pron">피읖을 [피으블]</span> · <span class="pron">피읖에 [피으베]</span> &nbsp;(ㅍ → ㅂ)<br>
+      <span>Only ㅋ and ㅍ keep their own sound (ㄱ, ㅂ) — they do <b>not</b> become [ㅅ].</span>
+    </div>
+    <p>참고 — 자음 이름은 ‘첫소리 + 끝소리’를 모두 보여줘요 (ㄴ 니은, ㄹ 리을, ㅁ 미음, ㅇ 이응…). 단 ㄱ(기역)·ㄷ(디귿)·ㅅ(시옷)만 모양이 달라요.<br>
+    The letter names show both the initial and final sound — except ㄱ, ㄷ, ㅅ.</p>
+  </section>
+
+  <!-- PRACTICE -->
+  <section class="practice">
+    <h2>발음 연습</h2>
+    <p class="en">Practice</p>
+
+    <details class="q">
+      <summary>‘꽃이요’를 어떻게 읽어요?<span class="answer-label">정답 Answer</span></summary>
+      <div class="ans"><span class="pron">[꼬치요]</span> 받침 ㅊ이 ㅣ와 만나 [치]로 소리 나요.<span class="en">The final ㅊ links to ㅣ to make [치].</span></div>
+    </details>
+
+    <details class="q">
+      <summary>닭을 어떻게 읽어요?<span class="answer-label">정답 Answer</span></summary>
+      <div class="ans"><span class="pron">[달글]</span> — 겹받침 ㄺ에서 앞(ㄹ)은 남고 뒤(ㄱ)만 넘어가요 (Rule 2).<span class="en">In ㄺ, ㄹ stays and only ㄱ moves over.</span></div>
+    </details>
+
+    <details class="q">
+      <summary>옷 안을 어떻게 읽어요?<span class="answer-label">정답 Answer</span></summary>
+      <div class="ans"><span class="pron">[오다늘]</span> — ‘안’은 실질 단어라서 ㅅ이 대표음 ㄷ으로 바뀌어요 (Rule 3, 절음).<span class="en">‘안’ is a real word, so ㅅ switches to ㄷ first.</span></div>
+    </details>
+
+    <details class="q">
+      <summary>‘끝을’, ‘끝에’, ‘끝이’를 어떻게 읽어요?<span class="answer-label">정답 Answer</span></summary>
+      <div class="ans">
+        끝을 <span class="pron">[끄틀]</span> · 끝에 <span class="pron">[끄테]</span><br>
+        ‘끝’만 읽으면 [끋]이에요. ‘을’이나 ‘에’가 붙으면 ㅌ 소리가 그대로 이어져요.
+        <span class="en">On its own, 끝 (end) sounds like [끋]. Before 을 or 에, ㅌ keeps its sound and links to the next vowel.</span>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--learning-control-line)">
+          끝이 <span class="pron">[끄치]</span> · <b>구개음화</b><br>
+          조사 ‘이’가 붙으면 받침 ㅌ이 ㅊ으로 바뀌어요. 그래서 ‘끝이’를 [끄치]로 읽어요.
+          <span class="en">Before the particle 이, ㅌ changes to ㅊ, so 끝이 sounds like [끄치]. This change is called palatalization.</span>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  
+
+</div>
+</body>
+</html>
