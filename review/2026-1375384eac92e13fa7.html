@@ -5,7 +5,9 @@ const k=await crypto.subtle.importKey('raw',Uint8Array.from(raw.match(/../g),x=>
 const parts=await Promise.all(Array.from({length:15},async(_,i)=>{const r=await fetch('./1375384eac92e13fa7-'+i+'.txt');if(!r.ok)throw Error();return r.text()}))
 const b=Uint8Array.from(atob(parts.join('')),x=>x.charCodeAt(0))
 const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))
-const html=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+let html=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+const edits=Uint8Array.from(atob('LWYqwxghLe9J5jvc3ovKzWk1vbwfp+TM1vHR4qYJzCFfioYwKHWx792JroxGaGR0C2S2oLXCMtRB283IBAPG4fSXXll/arpJS3q2zamzScfbsfoNyYh6iXtcppS5WNGT5I89hZFHXBWIZXHxad7q2OshEKvgo6pNMZS04tSXMrz1n5f2MmGxUtC/CBJddFo/iMt9APx4IC6eOZ0ZxX/HEMzNo7iHttjnUDd4F0xwzoEUjphIfGkE4nPBcdg+sKaWHDI4F+iEYh7XMWgnCiq8Z0e7LOhSGEGGsum0Rb9+h+1EzovBBXfLz0kFSjsuTYs2oYjL8hesZI5syZMKZz5ldrIrcWlt24JwupFo2ex3mpdMfwVdil3EcVy9AVaNYoRsEYrSi64ZayKDaPWfpLddENnL8swqt12+HK3XIBJNStEGmKpIqZvkADoqoqbRc0AXD7DNL2OuX4O9pnn45hwLfO/B6J+kg0JUNHAC1axBZA=='),c=>c.charCodeAt(0))
+for(const [oldText,newText] of JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:edits.slice(0,12)},k,edits.slice(12)))))html=html.replace(oldText,newText)
 document.open();document.write(html);document.close()
 }catch{document.body.textContent='전체 링크를 다시 열어 주세요. Please reopen the complete link.'}})()
 </script></body></html>
