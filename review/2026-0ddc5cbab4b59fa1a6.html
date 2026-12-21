@@ -1,0 +1,11 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Allbarun Korean</title><body><p style="text-align:center;margin:30vh auto;color:#526c3d">회고록을 펼치고 있어요…</p><script>
+(async()=>{try{
+const raw=location.hash.slice(1);if(!/^[0-9a-f]{64}$/.test(raw))throw Error()
+const k=await crypto.subtle.importKey('raw',Uint8Array.from(raw.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt'])
+const parts=await Promise.all(Array.from({length:16},async(_,i)=>{const r=await fetch('./0ddc5cbab4b59fa1a6-'+i+'.txt');if(!r.ok)throw Error();return r.text()}))
+const b=Uint8Array.from(atob(parts.join('')),x=>x.charCodeAt(0))
+const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))
+const html=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+document.open();document.write(html);document.close()
+}catch{document.body.textContent='전체 링크를 다시 열어 주세요. Please reopen the complete link.'}})()
+</script></body></html>

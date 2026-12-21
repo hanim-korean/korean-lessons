@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Allbarun Korean</title><body><p style="text-align:center;margin:30vh auto;color:#526c3d">회고록을 펼치고 있어요…</p><script>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Allbarun Korean</title><body><p style="text-align:center;margin:30vh auto;color:#526c3d">회고록을 펼치고 있어요…</p><script src="./wave40-r5.js"></script><script>
 (async()=>{try{
 const raw=location.hash.slice(1);if(!/^[0-9a-f]{64}$/.test(raw))throw Error()
 const k=await crypto.subtle.importKey('raw',Uint8Array.from(raw.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt'])
@@ -8,6 +8,6 @@ const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.sl
 let html=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
 const edits=Uint8Array.from(atob('LWYqwxghLe9J5jvc3ovKzWk1vbwfp+TM1vHR4qYJzCFfioYwKHWx792JroxGaGR0C2S2oLXCMtRB283IBAPG4fSXXll/arpJS3q2zamzScfbsfoNyYh6iXtcppS5WNGT5I89hZFHXBWIZXHxad7q2OshEKvgo6pNMZS04tSXMrz1n5f2MmGxUtC/CBJddFo/iMt9APx4IC6eOZ0ZxX/HEMzNo7iHttjnUDd4F0xwzoEUjphIfGkE4nPBcdg+sKaWHDI4F+iEYh7XMWgnCiq8Z0e7LOhSGEGGsum0Rb9+h+1EzovBBXfLz0kFSjsuTYs2oYjL8hesZI5syZMKZz5ldrIrcWlt24JwupFo2ex3mpdMfwVdil3EcVy9AVaNYoRsEYrSi64ZayKDaPWfpLddENnL8swqt12+HK3XIBJNStEGmKpIqZvkADoqoqbRc0AXD7DNL2OuX4O9pnn45hwLfO/B6J+kg0JUNHAC1axBZA=='),c=>c.charCodeAt(0))
 for(const [oldText,newText] of JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:edits.slice(0,12)},k,edits.slice(12)))))html=html.replace(oldText,newText)
-document.open();document.write(html);document.close()
+document.open();document.write(wave40(html));document.close()
 }catch{document.body.textContent='전체 링크를 다시 열어 주세요. Please reopen the complete link.'}})()
 </script></body></html>
