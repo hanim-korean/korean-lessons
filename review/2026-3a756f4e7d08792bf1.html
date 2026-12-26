@@ -6,6 +6,6 @@ const parts=await Promise.all(Array.from({length:15},async(_,i)=>{const r=await 
 const b=Uint8Array.from(atob(parts.join('')),x=>x.charCodeAt(0))
 const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))
 const html=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
-document.open();document.write(html);document.close()
+document.open();document.write(html.replaceAll('올해는 실패했지만 내년에 다시 살리고 싶은 목표가 있어요?','올해 이루지 못했지만 내년에 다시 도전하고 싶은 목표가 있어요?'));document.close()
 }catch{document.body.textContent='전체 링크를 다시 열어 주세요. Please reopen the complete link.'}})()
 </script></body></html>
