@@ -407,12 +407,26 @@ body.learning-material{padding:14px}
  #dob select{padding-inline:5px}#dob .row{gap:5px}
  #cards small{font-size:14px}#cards article{min-width:0}}
 @media(max-width:359px){#animals{grid-template-columns:repeat(3,1fr)}#tabs em{display:block}#tabs button{line-height:1.35}}
-#info .bellQA{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 22px;margin-top:16px}
+#ceremony .bellQA{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 22px;margin-top:16px}
 .bellQA section{display:grid;grid-row:span 3;grid-template-rows:subgrid;border-top:1px solid #ccd5c6;padding-top:12px;word-break:keep-all}
 .bellQA h3{font:inherit;font-weight:700;color:#526c3d;margin:0}
 .bellQA p{margin:0}
 .bellQA small{word-break:normal}
-@media(max-width:850px){#info .bellQA{grid-template-columns:1fr;row-gap:4px}.bellQA section+section{margin-top:9px}}
+@media(max-width:850px){#ceremony .bellQA{grid-template-columns:1fr;row-gap:4px}.bellQA section+section{margin-top:9px}}
+
+.switchNY{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.switchNY button{min-height:44px;word-break:keep-all}
+#ceremony{margin-top:16px;background:white;border:1px solid var(--line,#dae2d6)}
+#ceremony h2 small{margin-top:3px}
+#talkAnswer{margin-top:12px;text-align:center;word-break:keep-all}
+#talk .switchNY{max-width:420px;margin:0 auto}
+#talk{padding:16px}
+#scene.speaking #cards button{padding:0!important;border:3px solid transparent}
+#scene.speaking #cards button[aria-pressed=true]{border-color:#526c3d}
+#scene.speaking #cards figure{margin-bottom:0!important}
+#scene.speaking #cards .caption{display:none}
+#verbList{word-break:keep-all}#verbList small{word-break:normal}
+@media(max-width:400px){.switchNY button{font-size:15px;padding:7px 3px}}
 </style>
 <body class="learning-material">
 <nav aria-label="차례" id="tabs"></nav>
@@ -444,16 +458,16 @@ body.learning-material{padding:14px}
 <aside id=answer aria-live=polite></aside></div>
 <div id=animals></div><div class=sources><a target="_blank" rel="noopener" href="https://www.chosun.com/kid/kid_literacy/2026/12/30/FYBY3MYZBJFCHLA7EYVHICTQMA/">어린이조선일보 · 붉은 양의 해 ↗</a>　<a target="_blank" rel="noopener" href="https://newsnjeju.com/news/articleView.html?idxno=308232">뉴스N제주 · 정미년과 오행 ↗</a></div>
 </main>
-<main id=scene hidden><header class="learning-header"><div class="learning-heading"><h1>한국 사람들은 새해에 뭐 해요?</h1><p class="learning-subtitle">What do people in Korea do on New Year’s Day?</p></div></header><div class=grid id=cards></div><aside id=info aria-live=polite></aside></main>
+<main id=scene hidden><header class="learning-header"><div class="learning-heading"><h1>한국 사람들은 새해에 뭐 해요?</h1><p class="learning-subtitle">What do people in Korea do on New Year’s Day?</p></div></header><div class=switchNY><button id=learnMode aria-pressed=true>새해 풍경</button><button id=speakMode aria-pressed=false>그림 보고 말하기</button></div><div class=grid id=cards></div><aside id=info aria-live=polite></aside><aside id=ceremony hidden></aside><aside id=talk hidden><div class=switchNY><button id=hintNY aria-pressed=false>동사 보기</button><button id=sentenceNY aria-pressed=false>예문 보기</button></div><h2 id=talkAnswer aria-live=polite hidden></h2></aside></main>
 <main id="vocab" hidden>
 <header class="learning-header"><div class="learning-heading"><h1>새해에 쓰는 한국어</h1><p class="learning-subtitle">Korean expressions for the New Year</p></div></header>
-<div class="vlist">
+<div class=switchNY><button id=timeMode aria-pressed=true>새해를 나타내는 말</button><button id=verbMode aria-pressed=false>새해에 쓰는 동사</button></div><div class="vlist" id=timeList>
 <div><div><h2>새해 첫날</h2>새해가 시작되는 날<small>New Year’s Day</small></div><div>새해 첫날에 가족과 떡국을 먹었어요.<small>I had tteokguk with my family on New Year’s Day.</small></div></div>
 <div><div><h2>연초</h2>한 해의 시작 무렵<small>The beginning of the year</small></div><div>연초에는 회사 일이 많아요.<small>Work gets busy at the beginning of the year.</small></div></div>
 <div><div><h2>정초</h2>새해의 첫 며칠<small>The first few days of the year</small></div><div>정초부터 어디 가요?<small>Where are you off to so early in the new year?</small></div></div>
 <div><div><h2>새해 벽두</h2>새해가 막 시작될 때<small>The very start of the year</small></div><div>새해 벽두부터 좋은 소식이 들려왔어요.<small>Good news came in right at the start of the year.</small></div></div>
 <div><div><h2>섣달그믐</h2>음력으로 한 해의 마지막 날<small>Lunar New Year’s Eve</small></div><div>오늘은 섣달그믐이에요. 내일은 설날이에요.<small>Today is Lunar New Year’s Eve. Tomorrow is Seollal.</small></div></div>
-</div></main>
+</div><div class="vlist" id=verbList hidden><div><div><h2>새해를 맞이하다</h2><small>to welcome the new year</small></div><div>가족과 함께 새해를 맞이했어요.<small>I welcomed the new year with my family.</small></div></div><div><div><h2>소원을 빌다</h2><small>to make a wish</small></div><div>첫 해돋이를 보면서 소원을 빌었어요.<small>I made a wish as I watched the first sunrise of the year.</small></div></div><div><div><h2>나이를 먹다</h2><small>to get older</small></div><div>떡국은 먹고 싶지만 나이는 먹기 싫어요.<small>I want to eat tteokguk, but I don’t want to get older.</small></div></div><div><div><h2>해가 뜨다 / 해가 지다</h2><small>to rise / to set (the sun)</small></div><div>아침에 해가 뜨고 저녁에 해가 져요.<small>The sun rises in the morning and sets in the evening.</small></div></div><div><div><h2>종을 치다 / 종소리가 들리다</h2><small>to ring a bell / to hear a bell ringing</small></div><div>보신각에서 종을 치면 멀리서도 종소리가 들려요.<small>When the bell rings at Bosingak, you can hear it even from far away.</small></div></div></div></main>
 <main id=sun hidden><header class="learning-header"><div class="learning-heading"><h1>새해 첫날, 해는 몇 시에 떠요?</h1><p class="learning-subtitle">When does the sun rise on January 1, 2027?</p></div></header>
 <div class=work>
 <svg id=map viewBox="0 0 640 610" aria-label="대한민국 주요 지역 일출 시각 약도">
@@ -477,12 +491,30 @@ const scenes=[
 ['첫 해돋이','First sunrise','새해 첫 해돋이를 보러 가요.','새해 첫날 아침에 해가 떠요. 사람들은 해를 보면서 소원을 빌어요.','People make a wish as they watch the first sunrise of the year.','산에서 보고 싶어요? 바다에서 보고 싶어요?'],
 ['떡국','Rice cake soup','떡국을 먹어요. 한 살 더 먹어요.','설날에 떡국을 먹으면 한 살 더 먹는다는 옛말이 있어요.','A traditional saying goes that eating tteokguk on Seollal makes you a year older.','그럼 두 그릇 먹으면 두 살 더 먹어요?'],
 ['새해 첫 곡','First song of the year','새해 첫 곡을 들어요.','노래 가사처럼 한 해를 보내고 싶어서 첫 곡을 고르는 사람도 있어요.','Some people pick a song whose lyrics reflect their hopes for the year.','올해 처음 들은 노래가 뭐예요?']];
-$('cards').innerHTML=scenes.map(([ko,en],i)=>'<article><button style="padding:0 0 13px" onclick="show('+i+')"><figure style="margin-bottom:12px;--p:'+(i%2?'100%':'0')+' '+(i>1?'100%':'0')+'"></figure>'+ko+'<small>'+en+'</small></button></article>').join('');
+$('cards').innerHTML=scenes.map(([ko,en],i)=>'<article><button style="padding:0 0 13px" onclick="show('+i+')"><figure style="margin-bottom:12px;--p:'+(i%2?'100%':'0')+' '+(i>1?'100%':'0')+'"></figure><span class=caption>'+ko+'<small>'+en+'</small></span></button></article>').join('');
 const bellQA=`<div class="bellQA">
 <section><h3>언제 쳐요?</h3><p>12월 31일에서 1월 1일로 넘어가는 <b>밤 12시</b>에 쳐요.</p><small lang="en">When? At midnight, as December 31 turns into January 1.</small></section>
 <section><h3>왜 쳐요?</h3><p>새해에 모두가 건강하고 행복하기를 빌며 종을 쳐요.</p><small lang="en">Why? To wish everyone health and happiness in the new year.</small></section>
 <section><h3>몇 번 쳐요?</h3><p>보신각종을 <b>33번</b> 쳐요.</p><small lang="en">How many times? They ring the bell 33 times.</small></section></div>`;
-function show(i){document.querySelectorAll('article button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));let s=scenes[i];$('info').innerHTML='<h2>'+s[2]+'</h2><p>'+s[3]+'</p><small>'+s[4]+'</small>'+(i===0?bellQA:'<p class=accent>'+s[5]+'</p>')+(i===3?'<a class=videoLink href="https://youtu.be/A7oaD5DHrU8?si=fHKfEac-V8B79l5Q" target="_blank" rel="noopener noreferrer">▶　새해 첫 곡 · YouTube ↗</a>':'')}
+let selectedNY=0, speakingNY=false;
+const cuesNY=[['종을 치다','보신각종을 33번 쳐요.'],['해돋이를 보다','해돋이를 보면서 소원을 빌어요.'],['떡국을 먹다','떡국을 먹으면 한 살 더 먹어요.'],['노래를 듣다','새해 첫 곡을 들어요.']];
+function revealNY(n){
+ const out=$('talkAnswer');out.hidden=n<0;out.textContent=n<0?'':cuesNY[selectedNY][n];
+ ['hintNY','sentenceNY'].forEach((id,j)=>{let b=$(id);b.setAttribute('aria-pressed',n===j);b.textContent=(j?'예문':'동사')+(n===j?' 가리기':' 보기')})
+}
+['hintNY','sentenceNY'].forEach((id,j)=>$(id).onclick=()=>revealNY($(id).getAttribute('aria-pressed')==='true'?-1:j))
+;['learnMode','speakMode'].forEach((id,j)=>$(id).onclick=()=>{
+ speakingNY=!!j;$('scene').classList.toggle('speaking',speakingNY);
+ $('learnMode').setAttribute('aria-pressed',!j);$('speakMode').setAttribute('aria-pressed',!!j);show(selectedNY)
+})
+;['timeMode','verbMode'].forEach((id,j)=>$(id).onclick=()=>{
+ $('timeList').hidden=!!j;$('verbList').hidden=!j;$('timeMode').setAttribute('aria-pressed',!j);$('verbMode').setAttribute('aria-pressed',!!j)
+})
+function show(i){
+selectedNY=i;revealNY(-1);$('talk').hidden=!speakingNY;$('info').hidden=speakingNY;$('ceremony').hidden=speakingNY||i!==0;
+document.querySelectorAll('#cards button').forEach((b,j)=>b.setAttribute('aria-label',speakingNY?'그림 '+(j+1):scenes[j][0]));
+document.querySelectorAll('article button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));let s=scenes[i];if(i===0){$('info').innerHTML='<h2>제야의 종소리를 들어요.</h2><small>We listen to the bell ring on New Year’s Eve.</small>';$('ceremony').innerHTML='<h2>'+s[2]+'</h2><p>'+s[3]+'</p><small>'+s[4]+'</small>'+bellQA;return}
+$('info').innerHTML='<h2>'+s[2]+'</h2><p>'+s[3]+'</p><small>'+s[4]+'</small>'+'<p class=accent>'+s[5]+'</p>'+(i===3?'<a class=videoLink href="https://youtu.be/A7oaD5DHrU8?si=fHKfEac-V8B79l5Q" target="_blank" rel="noopener noreferrer">▶　새해 첫 곡 · YouTube ↗</a>':'')}
 const order=['greeting','calendar','zodiac','scene','vocab','sun'];
 const labels=['새해 인사','양력설? 음력설?','나의 띠 알아보기','새해 풍경','새해 어휘','일출 지도'];
 let index=0;
