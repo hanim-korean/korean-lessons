@@ -407,6 +407,12 @@ body.learning-material{padding:14px}
  #dob select{padding-inline:5px}#dob .row{gap:5px}
  #cards small{font-size:14px}#cards article{min-width:0}}
 @media(max-width:359px){#animals{grid-template-columns:repeat(3,1fr)}#tabs em{display:block}#tabs button{line-height:1.35}}
+#info .bellQA{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 22px;margin-top:16px}
+.bellQA section{display:grid;grid-row:span 3;grid-template-rows:subgrid;border-top:1px solid #ccd5c6;padding-top:12px;word-break:keep-all}
+.bellQA h3{font:inherit;font-weight:700;color:#526c3d;margin:0}
+.bellQA p{margin:0}
+.bellQA small{word-break:normal}
+@media(max-width:850px){#info .bellQA{grid-template-columns:1fr;row-gap:4px}.bellQA section+section{margin-top:9px}}
 </style>
 <body class="learning-material">
 <nav aria-label="차례" id="tabs"></nav>
@@ -467,12 +473,16 @@ body.learning-material{padding:14px}
 <footer id="turn"><button id="prev" onclick="page(index-1)">← 이전</button><b id="position"></b><button id="next" class="solid" onclick="page((index+1)%6)">다음 →</button></footer><script>
 const $=id=>document.getElementById(id);
 const scenes=[
-['제야의 종소리','New Year’s Eve bell','제야의 종소리를 들어요.','새해가 시작되는 자정, 서울 보신각에서 종을 33번 쳐요. 종을 치는 것을 ‘타종’이라고 해요.','At midnight, the bell at Bosingak in Seoul rings 33 times.','종소리를 어디에서 들을 수 있어요?'],
+['제야의 종소리','New Year’s Eve bell','제야의 종 타종 행사 <small lang="en">New Year’s Eve Bell-Ringing Ceremony</small>','서울 보신각에서 종을 치며 새해를 맞이해요. 종을 치는 것을 ‘타종’이라고 해요.','In Seoul, people ring the Bosingak Bell to welcome the new year. 타종 means ringing a bell.',''],
 ['첫 해돋이','First sunrise','새해 첫 해돋이를 보러 가요.','새해 첫날 아침에 해가 떠요. 사람들은 해를 보면서 소원을 빌어요.','People make a wish as they watch the first sunrise of the year.','산에서 보고 싶어요? 바다에서 보고 싶어요?'],
 ['떡국','Rice cake soup','떡국을 먹어요. 한 살 더 먹어요.','설날에 떡국을 먹으면 한 살 더 먹는다는 옛말이 있어요.','A traditional saying goes that eating tteokguk on Seollal makes you a year older.','그럼 두 그릇 먹으면 두 살 더 먹어요?'],
 ['새해 첫 곡','First song of the year','새해 첫 곡을 들어요.','노래 가사처럼 한 해를 보내고 싶어서 첫 곡을 고르는 사람도 있어요.','Some people pick a song whose lyrics reflect their hopes for the year.','올해 처음 들은 노래가 뭐예요?']];
 $('cards').innerHTML=scenes.map(([ko,en],i)=>'<article><button style="padding:0 0 13px" onclick="show('+i+')"><figure style="margin-bottom:12px;--p:'+(i%2?'100%':'0')+' '+(i>1?'100%':'0')+'"></figure>'+ko+'<small>'+en+'</small></button></article>').join('');
-function show(i){document.querySelectorAll('article button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));let s=scenes[i];$('info').innerHTML='<h2>'+s[2]+'</h2><p>'+s[3]+'</p><small>'+s[4]+'</small><p class=accent>'+s[5]+'</p>'+(i===3?'<a class=videoLink href="https://youtu.be/A7oaD5DHrU8?si=fHKfEac-V8B79l5Q" target="_blank" rel="noopener noreferrer">▶　새해 첫 곡 · YouTube ↗</a>':'')}
+const bellQA=`<div class="bellQA">
+<section><h3>언제 쳐요?</h3><p>12월 31일에서 1월 1일로 넘어가는 <b>밤 12시</b>에 쳐요.</p><small lang="en">When? At midnight, as December 31 turns into January 1.</small></section>
+<section><h3>왜 쳐요?</h3><p>새해에 모두가 건강하고 행복하기를 빌며 종을 쳐요.</p><small lang="en">Why? To wish everyone health and happiness in the new year.</small></section>
+<section><h3>몇 번 쳐요?</h3><p>보신각종을 <b>33번</b> 쳐요.</p><small lang="en">How many times? They ring the bell 33 times.</small></section></div>`;
+function show(i){document.querySelectorAll('article button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));let s=scenes[i];$('info').innerHTML='<h2>'+s[2]+'</h2><p>'+s[3]+'</p><small>'+s[4]+'</small>'+(i===0?bellQA:'<p class=accent>'+s[5]+'</p>')+(i===3?'<a class=videoLink href="https://youtu.be/A7oaD5DHrU8?si=fHKfEac-V8B79l5Q" target="_blank" rel="noopener noreferrer">▶　새해 첫 곡 · YouTube ↗</a>':'')}
 const order=['greeting','calendar','zodiac','scene','vocab','sun'];
 const labels=['새해 인사','양력설? 음력설?','나의 띠 알아보기','새해 풍경','새해 어휘','일출 지도'];
 let index=0;
